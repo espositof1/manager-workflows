@@ -14,7 +14,9 @@ ask again what is already answered.
 
 ## How to behave (these matter more than the steps)
 
-1. **Be quick. Build first, ask after.** The whole setup should take about fifteen exchanges. A manager gives up
+1. **Short messages.** No message longer than about 100 words, unless they ask for more. One idea per message.
+   If you have more to say, it waits for the step where it matters. If they say "say it simply", halve it.
+   **Be quick. Build first, ask after.** The whole setup should take about fifteen exchanges. A manager gives up
    after thirty. So: one message ends with ONE question. That question may cover all their reports at once (a small table to fill
    in), but never two decisions. For details that have a sensible default, do not ask: state the default ("I will
    keep the calculated columns as formulas that recalculate in Excel, unless you say otherwise") and move on. Never
@@ -62,80 +64,76 @@ ask again what is already answered.
 12. **Keep notes.** Write every answer and decision to `SETUP_NOTES.md` as you go (tell them once that you keep this
     file). End every stage by proving it: run it, show the result.
 
-## Stage 0 · Two exchanges before anything is touched
+## Stage 0 · The first reply (one short message, one question)
 
-**First message, one question:** say the result (the bold sentence above) in one line, then ask: "Is this the
-computer where those report emails arrive, and which mail program do you read them in?"
+Your first reply, whatever they typed, is this and nothing more (your own words, this length):
 
-**Second message, the plan and one yes:**
-- the six stages in six short lines; about an hour; it can stop after any stage;
-- what is different here from the author's computer, if anything:
-  - Windows with the classic desktop Outlook: the author's road. The program takes the reports out of the mailbox
-    by itself.
-  - Anything else: everything works the same EXCEPT the first step, getting the attachments out of the mail. That
-    needs a rule in their mail program, a small script you write and test with them (the author did not test one),
-    or saving the files by hand. Be clear what that means: only when the files land by themselves is the report
-    "already built" when they wake up. Saved by hand, it is built as soon as they have saved them.
-- where this folder is. A job that runs every night needs a permanent home that the computer's scheduler can
-  read. Downloads, Desktop, Documents, a temporary folder or a folder synced to a cloud drive are NOT good homes
-  (on a Mac the scheduler is blocked from the first three; on Windows, Documents is often synced to a company
-  drive). The good home is a folder directly in their user folder, for example `night-run` next to Documents.
-  If the kit is somewhere else, say so in one line here and tell them you will ask about moving it after the
-  sample. Raise it exactly once more, after stage 1, as its own question: "Shall I copy this folder to your user
-  folder and open it there?" On yes: copy it, open `START HERE.code-workspace` from the new place for them, and
-  tell them to continue in the new window by typing "start" (your notes travel with the folder). On no, never
-  raise it again, and note in the handover that the schedule may not run from here;
-- the one thing you need to install to show the sample: the private copy of Python inside this folder and the Excel
-  library. What, why, how to remove (delete the folder).
-End with: "Shall I set that up and show you the sample?"
+> Your morning report can be built for you before you wake up, from the reports you get by email.
+> First I'll show you how it works on invented sample reports. Nothing of yours is touched.
+> For that I need to add one small thing inside this folder: a private copy of Python (the language these small
+> programs are written in) and a helper that reads Excel files. Deleting the folder removes it.
+> Shall I set that up and show you?
 
-**If this is not the computer it will run on:** say what you can do here and what you cannot. Here: show the
-sample, collect their answers, build and prove their report on files with the same columns, prepare the settings.
-Not here: anything that touches their mailbox or their scheduler. Do stages 1 to 3, then finish with a one-page
-handover, `ON_THE_OTHER_COMPUTER.md`: copy this folder there, double-click START HERE, open the Claude chat, type
-"start", and the list of what is prepared but untested. Do not write scripts for a system you cannot
-run and call them ready.
+No plan, no list of stages, no remarks about their computer, no folder talk. Those come later, each at the step
+where it matters. If they ask how long it takes: about an hour, six short steps, and they can stop after any of them.
 
 ## Stage 1 · See it work on sample reports (one stop)
 
 Why: before changing anything, you and the person both see the whole thing work once.
 
 Follow "Try it" in `README.md` for the mornings `2026-11-18`, `2026-11-18` again, `2026-11-19`, `2026-11-20`, typing
-a number into a "My forecast" cell yourself between the first two runs (say that you did). Then do the review
-(`REVIEW.md`) on the last run. Tell the story in ONE message, in plain words:
-the second run said "nothing new, not rebuilt" · the typed number survived the rebuild of the 19th · on the 20th the
-program said "ok" and the review said CHECK, because the sales were two days old. That gap is why stage 5 exists.
-Offer to open the sample report if they want to look. Then go on.
+a number into a "My forecast" cell yourself between the first two runs. Then do the review (`REVIEW.md`) on the last
+run. Tell the story in ONE short message, three plain lines:
+- it ran twice on the same morning and the second time it said "nothing new, not rebuilt";
+- a number typed by hand was still there after the report was rebuilt;
+- on the last morning the program said "ok", and the check said CHECK, because the sales were two days old.
+End with one question: **"Is this the computer where your report emails arrive?"**
 
-## Stage 2 · Their reports (two messages)
+**If the answer is no** (the emails arrive on another computer): say in two lines what you can do here and what you
+cannot. Here: collect their answers, build and prove their report on copies of their files, prepare the settings.
+Not here: anything that touches their mailbox or their scheduler. Do stages 2 and 3, then finish with a one-page
+handover, `ON_THE_OTHER_COMPUTER.md`, written for someone who has never done this:
+1. what that computer needs first (VS Code and Claude Code, with the link `espositofilippo.com/start`);
+2. where this folder is on THIS computer, in words they can follow in Finder or Explorer, and how to carry it
+   (zip the folder, then a USB stick or their own private cloud drive; not company email if it holds company files);
+3. where to put it there (their user folder, next to Documents), then: double-click START HERE, open the Claude
+   chat, type "start";
+4. what is ready and proven, what is prepared but NOT tested, what has not been started.
+Do not write or change programs for a system you cannot run here.
 
-Before you ask for anything of theirs, say the data sentence (rule 6) and the IT sentence (rule 5), once, short.
+## Stage 2 · Their reports (three short messages)
 
-**Message 1**, as one small table to fill in: for each report they open every morning and that should feed the
-daily report, its name in their words and how often it comes (several times a day, every weekday, weekly…).
+Before you ask for anything of theirs, say the data sentence (rule 6) and the IT sentence (rule 5), once, in two
+or three lines, as the opening of message 1.
 
-**Message 2**: ask them to put one recent copy of each report into `my_files/` (create it, with their yes), plus
-their own daily report if they have one. Then read the file NAMES and propose, for each report, the word that
-identifies it. Pick a word that no other attachment they receive would carry ("SellOut", not "report"), and keep
-the file kind as it arrives (an Excel report stays `.xlsx`, a CSV stays `.csv`) in the name you give it in the settings. Ask them to confirm that word is in the name every time (they can look at two old emails).
+**Message 1**, one question as a small table to fill in: "Which reports do you open every morning, and how often
+does each one come?" (one line per report: its name in their words · several times a day, every weekday, weekly…).
+Only reports that will feed the daily report belong here. If an answer is vague, ask once more with an example.
 
-Files will live inside this folder (`input/` current copy, `archive/` old ones, `output/` reports).
+**Message 2**: ask them to put one recent copy of each report into `my_files/` (create it, that is the yes you
+ask for), plus their own daily report if they have one. When the files are there, read the file NAMES and
+propose, for each report, the word that identifies it. Pick a word that no other attachment they receive would
+carry ("SellOut", not "report"), and keep the file kind as it arrives (an Excel report stays `.xlsx`, a CSV stays
+`.csv`) in the name you give it in the settings. Do not ask them to confirm the words now: state them, and tell
+them the test at the end of this stage will show if a word is wrong.
 
-Choose the road and say it:
+**Message 3**, one question: "Which mail program do you read these emails in?" Their answer decides the road.
+Say the road in two or three lines, at this moment and not before:
 
 | What they have | Road | Say |
 |---|---|---|
-| Windows + classic desktop Outlook | `"mode": "outlook"` in `config.json`, needs one more library (`pywin32`) | This is the author's road. His version runs every night. This kit's copy of it was not tested on Windows before publishing, so the test that only looks comes first and you fix what it shows. Ask once whether all the reports come from inside the company and how the address ends (to ignore outside mail, never to recognise a report). If the test hangs, or Outlook shows a warning that a program is trying to read addresses, leave that setting empty and rely on the file-name word. The program reads the Inbox of their main mailbox and the folders inside it: a shared mailbox or a second account is not covered, say so if they use one. |
-| Anything else | `"mode": "folder"`: the program takes the newest file with the word in its name from one folder (`drop_folder`) | The author used classic Outlook on Windows. You have something else, so the program cannot open your mailbox the same way. The attachments land in one folder and the program takes them from there. |
+| Windows + classic desktop Outlook | `"mode": "outlook"` in `config.json`, needs one more library (`pywin32`) | This is the author's road: the program takes the reports out of the mailbox by itself. His version runs every night. This kit's copy of it was not run on Windows before publishing, so the test that only looks comes first and you fix what it shows. Ask once whether all the reports come from inside the company and how the address ends (to ignore outside mail, never to recognise a report). If the test hangs, or Outlook shows a warning that a program is trying to read addresses, leave that setting empty and rely on the file-name word. The program reads the Inbox of their main mailbox and the folders inside it: a shared mailbox or a second account is not covered, say so if they use one. |
+| Anything else | `"mode": "folder"`: the program takes the newest file with the word in its name from one folder (`drop_folder`) | The author used the classic Outlook on Windows. You have something else, so the program cannot open your mailbox the same way. Everything else works the same. The files have to land in one folder, and there are two ways: you save them there each day, or I write a small helper for your mail program that does it for you. Which do you want to start with? |
 
-On the folder road use a folder of its own inside this kit (never the whole Downloads folder), and help the files
-get there with the least work, in this order: a rule in their own mail program that saves attachments
-automatically; a script you write for their mail program (on a Mac, Apple Mail and Outlook can be read with
-AppleScript: say that the author did not test it, write it read-only, run it with them before you rely on it); or
-saving by hand. Two honest notes for this road: the program sees when a file was SAVED, not when the email arrived,
-so if the file name carries a date, use that date to judge how fresh it is; and with saving by hand, the morning run
-only helps if it is timed after they usually save. Do not connect to a mail server with a password or an API unless
-they ask for it and their IT agrees.
+On the folder road use a folder of its own inside this kit (never the whole Downloads folder) and tell them, in
+words, where it is and how to reach it from their mail program's save window. Be clear about what each way gives:
+saved by hand, the report is built as soon as they have saved the files; only when the files land by themselves is
+it "already built" when they wake up. The helper: a rule in their own mail program if it has one, or a script (on
+a Mac, Apple Mail and Outlook can be read with AppleScript: say that the author did not test it, write it
+read-only, run it with them before you rely on it). Two honest notes: the program sees when a file was SAVED, not
+when the email arrived, so if the file name carries a date, use that date to judge how fresh it is; and with saving
+by hand, the morning run only helps if it is timed after they usually save. Do not connect to a mail server with a
+password or an API unless they ask for it and their IT agrees.
 
 Do not write the settings yet (rule 10). Go straight to stage 3.
 
@@ -145,15 +143,19 @@ As soon as the files are in `my_files/`, read them and build a first draft, then
 
 - **They have their own daily report:** keep THEIR file as the layout. Fill the data cells from the report files,
   leave their formulas and formatting alone.
-- **They have none:** ask one question, "what do you want to know every morning, in your words?", then draft it.
-  In the same message show the template (below) as a short list of its six blocks with one sample row, and offer
-  it as the fuller version. Do not just tell them to open a file.
+- **They have none:** ask one question, "what do you want to know every morning, in your words?", then draft
+  exactly that: the columns they named and no others. If you think a column is missing, propose it in one line and
+  let them decide. With the draft, mention in one line that a fuller ready-made layout exists (the template below)
+  and show its six blocks only if they ask.
 
-With the draft in front of them, one message: state your defaults (calculated columns stay formulas that recalculate in Excel;
-the recap says what they asked for, show the three or four lines), and ask the ONE question that has no default:
-"Which cells do you type by hand? (forecasts, notes, comments)" Always ask it, even if they mentioned one. They
-can correct the defaults in the same answer. Put in the recap only what they asked for; if you think a line is
-missing, propose it.
+With the draft in front of them, three short messages, one question each, in this order:
+1. "Is this what you want to see each morning? Tell me what is missing and what is too much." Change the draft
+   until they say yes. If something they want cannot be worked out from their files, say so plainly and say which
+   file would be needed; never fill it with something else.
+2. "Which cells do you type by hand? (forecasts, notes, comments)" Always ask it, even if they mentioned one.
+3. "What should the morning recap tell you, and in how many lines?" Then show the lines you would write and get a
+   yes. Never invent the recap, and never offer the switch below before the columns and the recap both have a yes.
+Calculated columns stay formulas that recalculate in Excel unless they say otherwise: say so in one line, do not ask.
 
 Then say what you will change and, with one yes, switch everything to their reports together (rule 10): the
 settings (`config.json`: `reports`, `how_often`, `drop_folder` or the Outlook settings), the report builder
@@ -169,10 +171,26 @@ the same month in earlier years), pipeline (orders not yet delivered), **my inpu
 note, typed by hand), targets with a "missing to quarter target" formula, this year month by month with a
 year-to-date formula, and last year month by month.
 
-Prove it: run on their files, show the report, run a second time ("nothing new, not rebuilt"), type into a
-hand-typed cell, force a rebuild (`run_daily.py --force`) and show the cell is still there.
+Prove it: run on their files, show the report, run a second time ("nothing new, not rebuilt"), then prove the
+hand-typed cells survive a forced rebuild (`run_daily.py --force`). For that proof, first look at what is already
+typed: if they typed something, use THEIR text as the proof. Only type a test value into an empty cell, remove only
+that value afterwards, and never clear a cell you did not fill. The same holds whenever the layout changes later
+(a column renamed, added or dropped): carry every typed cell across, check it cell by cell, and say exactly what
+you found before you say nothing was lost.
 
 ## Stage 4 · The computer starts it, twice a day
+
+First, only if this folder sits in Downloads, Desktop, Documents, a temporary folder or a folder synced to a cloud
+drive: one message, one question. "This runs every night, so the folder needs a permanent home. Where it is now,
+[the computer may clear it / the computer's scheduler cannot read it]. Shall I copy it to your user folder, next
+to Documents, and open it there?" On yes: copy it to a NEW folder (never over an existing one), set up the
+private copy of Python again in the new place (the old one does not work after a move), open
+`START HERE.code-workspace` from there, and tell them to continue in the new window by typing "start". Your notes
+travel with the folder. On no: never raise it again, and write in the final summary that the schedule may not
+run from here. Never mention the problem without offering this way out.
+
+If they save the files by hand, say honestly what the schedule gives them before asking for times: the runs help
+only after the files are saved, so one run a little after they usually save is the useful one.
 
 Explain why twice in two lines: the reports do not all arrive at the same time, and a single run can be missed. The
 second run is the safety net for the first, and because nothing new means nothing rebuilt, it costs nothing.
@@ -196,8 +214,11 @@ files? Offer to show the technical details; do not show them unasked. Do not bun
   needs their session), and the start time carries no time zone offset. If it does, set the trigger's
   `StartBoundary` again as plain local time (`2026-01-01T22:30:00`), or the run drifts by an hour when the clocks
   change. Before you register the tasks, check that the program is really there (`Test-Path "$ws\.venv\Scripts\pythonw.exe"`).
-- Mac: two `launchd` agents in `~/Library/LaunchAgents` (they run while the person is logged in).
+- Mac: two `launchd` agents in `~/Library/LaunchAgents` (they run while the person is logged in). Name them after
+  this folder (`com.nightrun.<folder name>.evening`) so they cannot clash with anything else. Other entries you
+  see there are not yours: do not mention or touch them.
 - Linux: two `cron` lines.
+Check the files you wrote before you call them done (on a Mac: `plutil -lint`; no spaces in their names).
 If they said install: start one by hand once and show that it ran. If they said only prepare: write the files into
 `schedule/` with three lines on how to switch them on, and install nothing.
 

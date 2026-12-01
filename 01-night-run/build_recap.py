@@ -40,7 +40,7 @@ earlier = sorted(p for p in out.glob("Daily_report_*.xlsx") if p.stem[-10:] <= D
 if earlier:
     for r in rows(earlier[-1]): mine[r["Area"]] = r.get("My forecast")
 if today_file.exists():
-    (out / "_backup").mkdir(exist_ok=True); shutil.copy(today_file, out / "_backup" / f"{today_file.stem}_{dt.datetime.now():%H%M%S}.xlsx")
+    (out / "_backup").mkdir(exist_ok=True); shutil.copy(today_file, out / "_backup" / f"{today_file.stem}_{dt.datetime.now():%H%M%S_%f}.xlsx")
 retail_dates = sorted({r["Date"] for r in retail})
 
 areas = []
