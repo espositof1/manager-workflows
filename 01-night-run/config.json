@@ -1,0 +1,16 @@
+{
+  "mode": "demo",
+  "reports": {
+    "Retail_yesterday.xlsx": "retail",
+    "Stock_and_orders.xlsx": "stock",
+    "Final_deliveries.xlsx": "deliveries"
+  },
+  "how_often": {
+    "Retail_yesterday.xlsx": "weekday",
+    "Stock_and_orders.xlsx": "weekly",
+    "Final_deliveries.xlsx": "weekday"
+  },
+  "trusted_sender_ending": "",
+  "drop_folder": "",
+  "look_back_days": 10
+}
