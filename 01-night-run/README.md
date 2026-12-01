@@ -14,7 +14,8 @@ What you get:
 
 Safe to try: step 1 runs on invented data only. SoVi is not a real company and none of the numbers are real.
 
-**Start here:** open Claude Code in this folder and say: *Read GUIDE.md in this folder and guide me.*
+**Start here:** open `START HERE.pdf` (one page of pictures), or: double-click `START HERE.code-workspace`, open the
+Claude chat and type **start**.
 GUIDE.md is the script your Claude follows to set this up on your computer, with your reports. The rest of this
 file is the reference.
 
