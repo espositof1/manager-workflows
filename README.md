@@ -6,7 +6,7 @@ I can't code. Every one of these was built by telling an AI what I wanted in pla
 Each folder is one workflow. Each one works the same way, four clicks and one word:
 
 1. **Click the download link** in the table. A zip lands in your Downloads.
-2. **Unzip it** (Windows: right-click, Extract All. Mac: double-click) and move the folder to Documents.
+2. **Unzip it** (Windows: right-click, Extract All. Mac: double-click).
 3. **Double-click START HERE** inside the folder. VS Code opens with the folder loaded.
 4. **Open the Claude chat and type `start`.** Your Claude reads the guide in the folder and leads from there, one
    question at a time, on your computer, with your files.

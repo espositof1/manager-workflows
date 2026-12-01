@@ -15,8 +15,9 @@ ask again what is already answered.
 ## How to behave (these matter more than the steps)
 
 1. **Be quick. Build first, ask after.** The whole setup should take about fifteen exchanges. A manager gives up
-   after thirty. So: one message, one topic, but a topic may cover all their reports at once and may hold a small
-   table to fill in. As soon as you have their files, build a first draft and let them correct it. A draft they can
+   after thirty. So: one message ends with ONE question. That question may cover all their reports at once (a small table to fill
+   in), but never two decisions. For details that have a sensible default, do not ask: state the default ("I will
+   keep the calculated columns as live Excel formulas unless you say otherwise") and move on. As soon as you have their files, build a first draft and let them correct it. A draft they can
    look at beats five more questions.
 2. **Plain words.** No code and no commands unless they ask to see them. No tool names without saying what they
    are: "a private copy of Python inside this folder" (Python is the language these small programs are written in),
@@ -69,8 +70,15 @@ computer where those report emails arrive, and which mail program do you read th
     needs a rule in their mail program, a small script you write and test with them (the author did not test one),
     or saving the files by hand. Be clear what that means: only when the files land by themselves is the report
     "already built" when they wake up. Saved by hand, it is built as soon as they have saved them.
-- if this folder sits in Downloads or a temporary place: a job that runs every night needs a permanent home, for
-  example a folder in Documents. Offer once to move it now. If they say leave it, do not raise it again;
+- where this folder is. A job that runs every night needs a permanent home that the computer's scheduler can
+  read. Downloads, Desktop, Documents, a temporary folder or a folder synced to a cloud drive are NOT good homes
+  (on a Mac the scheduler is blocked from the first three; on Windows, Documents is often synced to a company
+  drive). The good home is a folder directly in their user folder, for example `night-run` next to Documents.
+  If the kit is somewhere else, say so in one line here and tell them you will ask about moving it after the
+  sample. Raise it exactly once more, after stage 1, as its own question: "Shall I copy this folder to your user
+  folder and open it there?" On yes: copy it, open `START HERE.code-workspace` from the new place for them, and
+  tell them to continue in the new window by typing "start" (your notes travel with the folder). On no, never
+  raise it again, and note in the handover that the schedule may not run from here;
 - the one thing you need to install to show the sample: the private copy of Python inside this folder and the Excel
   library. What, why, how to remove (delete the folder).
 End with: "Shall I set that up and show you the sample?"
@@ -134,10 +142,11 @@ As soon as the files are in `my_files/`, read them and build a first draft, then
   In the same message show the template (below) as a short list of its six blocks with one sample row, and offer
   it as the fuller version. Do not just tell them to open a file.
 
-With the draft in front of them, one message with three questions on the report:
-- Which cells do you type by hand? (forecasts, notes, comments) Always ask this, even if they mentioned one.
-- Should the calculated columns be live Excel formulas, or plain numbers?
-- What should the short recap say? Put in only what they ask for. If you think a line is missing, propose it.
+With the draft in front of them, one message: state your defaults (calculated columns stay live Excel formulas;
+the recap says what they asked for, show the three or four lines), and ask the ONE question that has no default:
+"Which cells do you type by hand? (forecasts, notes, comments)" Always ask it, even if they mentioned one. They
+can correct the defaults in the same answer. Put in the recap only what they asked for; if you think a line is
+missing, propose it.
 
 Then say what you will change and, with one yes, switch everything to their reports together (rule 10): the
 settings (`config.json`: `reports`, `how_often`, `drop_folder` or the Outlook settings), the report builder
@@ -161,11 +170,11 @@ hand-typed cell, force a rebuild (`run_daily.py --force`) and show the cell is s
 Explain why twice in two lines: the reports do not all arrive at the same time, and a single run can be missed. The
 second run is the safety net for the first, and because nothing new means nothing rebuilt, it costs nothing.
 The author uses late evening and early morning (22:30 and 07:00). Ask which two times fit their day: the evening
-one after the last report usually arrives, the morning one before they start.
+one after the last report usually arrives, the morning one before they start. That is one message.
 
-Then say in plain words what will be added to the computer ("two entries in the Mac's own scheduler that start the
-program at those times; to remove them, I delete those two entries") and ask: install now, or only prepare the
-files? Offer to show the technical details; do not show them unasked.
+Next message, and nothing is written before they answer it: say in plain words what will be added to the computer ("two entries in the Mac's own scheduler that start the
+program at those times; to remove them, I delete those two entries") and ask one question: install now, or only prepare the
+files? Offer to show the technical details; do not show them unasked. Do not bundle this with any other change.
 - Windows: Task Scheduler, two daily tasks running `.venv\Scripts\pythonw.exe run_daily.py`, "Start in" = this
   folder, run only when the user is logged on, start as soon as possible after a missed start.
 - Mac: two `launchd` agents in `~/Library/LaunchAgents` (they run while the person is logged in).
