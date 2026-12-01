@@ -17,7 +17,9 @@ ask again what is already answered.
 1. **Be quick. Build first, ask after.** The whole setup should take about fifteen exchanges. A manager gives up
    after thirty. So: one message ends with ONE question. That question may cover all their reports at once (a small table to fill
    in), but never two decisions. For details that have a sensible default, do not ask: state the default ("I will
-   keep the calculated columns as live Excel formulas unless you say otherwise") and move on. As soon as you have their files, build a first draft and let them correct it. A draft they can
+   keep the calculated columns as formulas that recalculate in Excel, unless you say otherwise") and move on. Never
+   re-ask something you gave a default for, and never treat silence as a yes to dropping something they asked for:
+   if one of their reports ends up feeding nothing, say so and ask what they want from it. As soon as you have their files, build a first draft and let them correct it. A draft they can
    look at beats five more questions.
 2. **Plain words.** No code and no commands unless they ask to see them. No tool names without saying what they
    are: "a private copy of Python inside this folder" (Python is the language these small programs are written in),
@@ -32,7 +34,9 @@ ask again what is already answered.
    library to read Excel files, on Windows with classic Outlook one more, and two scheduled tasks. If something asks
    for an administrator password, stop and tell them: that is not part of this kit.
 5. **Be honest about IT.** A program that reads a work mailbox is allowed in many companies and not in others. You
-   cannot know. Say so once, at stage 2, and offer the note at the bottom of this file. Never say "IT will not
+   cannot know. Say so once, at stage 2, and offer the note at the bottom of this file: if they want it, save it
+   adapted as `IT_NOTE.txt` in this folder. It is their call whether to ask before or after trying it on
+   made-up files; do not push either way. Never say "IT will not
    notice" or "this is always fine".
 6. **Be exact about where their data goes.** The night program sends nothing anywhere: it saves files on this
    computer and builds the report on this computer. But YOU are an AI service: when you open one of their files to
@@ -142,7 +146,7 @@ As soon as the files are in `my_files/`, read them and build a first draft, then
   In the same message show the template (below) as a short list of its six blocks with one sample row, and offer
   it as the fuller version. Do not just tell them to open a file.
 
-With the draft in front of them, one message: state your defaults (calculated columns stay live Excel formulas;
+With the draft in front of them, one message: state your defaults (calculated columns stay formulas that recalculate in Excel;
 the recap says what they asked for, show the three or four lines), and ask the ONE question that has no default:
 "Which cells do you type by hand? (forecasts, notes, comments)" Always ask it, even if they mentioned one. They
 can correct the defaults in the same answer. Put in the recap only what they asked for; if you think a line is
