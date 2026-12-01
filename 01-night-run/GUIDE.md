@@ -36,8 +36,13 @@ may have a Mac, another mail program, other reports. Get them to the same result
 7. **Four rules of the program never change**, whatever you rebuild: a report is recognised by a word in the
    attachment's FILE NAME (senders change when people are on holiday) · the newest copy wins · nothing new means
    nothing rebuilt · what the person typed by hand is never overwritten, and the report it replaces is backed up.
-8. **Their data stays on their computer.** Nothing is uploaded. The sample data is invented (SoVi is not a real
-   company).
+8. **Be exact about where their data goes.** The night program sends nothing anywhere: it saves files on this
+   computer and builds the report on this computer. But YOU are an AI service: when you open one of their files to
+   learn its layout, and when you do the morning review, you see its contents, the same as anything they type to
+   you. Say this once, before you ask for their files, and never say "nothing leaves the computer". If that is not
+   acceptable for their data, work from files they make up with the same columns, and keep the morning check to
+   what `check.py` prints (it only shows file names, dates and the recap). The sample data is invented (SoVi is not
+   a real company).
 9. **Keep notes.** Write every answer and decision to `SETUP_NOTES.md` in this folder as you go, so a later session
    (or a new chat) can continue without asking again. Read it first if it exists.
 10. **Prove each stage** before the next one: run it, show the result, let them look.
@@ -189,5 +194,7 @@ One message: what is set up, the two times it runs, where the report and the rec
 > I would like to run a small program on my work computer. Every evening and morning it looks in my own mailbox
 > for [number] report files I already receive, saves those attachments into a folder on this computer, and builds
 > my daily Excel report from them. It only reads: it does not send, move or delete email, it does not use my
-> password, and nothing leaves the computer. It runs from my own user account with the system's own scheduler and
-> needs no administrator rights. The code is in one folder and I can show it. Is that allowed?
+> password and it uploads nothing. It runs from my own user account with the system's own scheduler and needs no
+> administrator rights. The code is in one folder and I can show it. Separately, I use an AI assistant ([name]) to
+> set it up and to check the result each morning, and that assistant reads the report files when it does. Is that
+> allowed?

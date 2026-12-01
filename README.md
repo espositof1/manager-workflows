@@ -24,8 +24,9 @@ The story behind each workflow is at [espositofilippo.com/workflows](https://esp
 ## Good to know
 
 - All sample data is invented. SoVi is not a real company.
-- These read your files and, in some workflows, your mailbox, on your own computer. Nothing is uploaded.
-  If it is a work computer, ask your IT first. Each guide gives you a short note to send them.
+- The programs run on your own computer and upload nothing. Your AI assistant does read the files it helps you
+  with, the same as anything you type to it. If it is a work computer or company data, ask your IT first. Each
+  guide gives you a short note to send them.
 - I build these on Windows. Each guide tells your Claude to adapt to your computer and to say plainly what it
   could not test.
 - Something doesn't work? Open an issue here and I'll look at it.
