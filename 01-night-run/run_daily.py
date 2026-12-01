@@ -8,6 +8,7 @@ from pathlib import Path
 from fetch_reports import CFG, fetch
 
 HERE = Path(__file__).parent; OUT = HERE / "output"; OUT.mkdir(exist_ok=True)
+if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # Windows consoles
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 DAY = dt.date.fromisoformat(args[0]) if args else (dt.date(2026, 11, 18) if CFG["mode"] == "demo" else dt.date.today())
 log = {"day": DAY.isoformat(), "started": dt.datetime.now().isoformat(timespec="seconds"), "steps": {}}
@@ -27,4 +28,5 @@ except Exception as e:
 log["status"] = status; log["finished"] = dt.datetime.now().isoformat(timespec="seconds")
 json.dump(log, open(OUT / "last_run.json", "w"), indent=1)
 open(OUT / "run_log.jsonl", "a").write(json.dumps(log) + "\n")
-print(json.dumps(log, indent=1)); sys.exit(0 if status == "ok" else 1)
+if sys.stdout is not None: print(json.dumps(log, indent=1))
+sys.exit(0 if status == "ok" else 1)

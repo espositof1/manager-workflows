@@ -53,6 +53,8 @@ ask again what is already answered.
 9. **Four rules of the program never change**, whatever you rebuild: a report is recognised by a word in the
    attachment's FILE NAME (senders change when people are on holiday) · the newest copy wins · nothing new means
    nothing rebuilt · what the person typed by hand is never overwritten, and the report it replaces is backed up.
+   On Windows a file that is open in Excel cannot be replaced: the program says so ("close it and run again").
+   Keep that message when you rebuild the report builder, and tell them once: close the report before the run times.
 10. **Never leave it half changed.** The settings and the report builder switch from the sample to their reports
     together, in the same step. A run must never build a sample report from their settings, or the other way round.
 11. **A vague answer gets one more question, with an example.** "Most days" or "something like deliveries" is not
@@ -179,10 +181,21 @@ one after the last report usually arrives, the morning one before they start. Th
 Next message, and nothing is written before they answer it: say in plain words what will be added to the computer ("two entries in the Mac's own scheduler that start the
 program at those times; to remove them, I delete those two entries") and ask one question: install now, or only prepare the
 files? Offer to show the technical details; do not show them unasked. Do not bundle this with any other change.
-- Windows: Task Scheduler, two daily tasks running `.venv\Scripts\pythonw.exe run_daily.py`, "Start in" = this
-  folder. Settings the author's own tasks use: run only when the user is logged on (Outlook needs their session);
-  wake the computer to run; start as soon as possible after a missed start; allowed on battery; stop if it runs
-  longer than 40 minutes; a daily start time with no time zone offset, so it follows the clock when it changes.
+- Windows: Task Scheduler, two daily tasks. These are the commands the author's own setup uses (PowerShell, no
+  administrator rights needed); change only the folder, the names and the times:
+  ```powershell
+  $ws  = "<this folder>"
+  $act = New-ScheduledTaskAction -Execute "$ws\.venv\Scripts\pythonw.exe" -Argument '"run_daily.py"' -WorkingDirectory $ws
+  $set = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 40) -MultipleInstances IgnoreNew
+  $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
+  Register-ScheduledTask -TaskName "NightRun-Evening" -Action $act -Trigger (New-ScheduledTaskTrigger -Daily -At "22:30") -Settings $set -Principal $who
+  ```
+  The morning task is the same with the name `NightRun-Morning` and its time. Then read each task back
+  (`schtasks /query /tn "NightRun-Evening" /xml`) and check two things: the logon type is interactive (Outlook
+  needs their session), and the start time carries no time zone offset. If it does, set the trigger's
+  `StartBoundary` again as plain local time (`2026-01-01T22:30:00`), or the run drifts by an hour when the clocks
+  change. The computer may be on or asleep, plugged in, signed in (locked is fine). Check after the first night
+  that it really woke up.
 - Mac: two `launchd` agents in `~/Library/LaunchAgents` (they run while the person is logged in).
 - Linux: two `cron` lines.
 If they said install: start one by hand once and show that it ran. If they said only prepare: write the files into

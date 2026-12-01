@@ -50,7 +50,11 @@ def _sender_address(mail):
 
 def newest_outlook(day):
     import win32com.client                                             # Windows only
+    import subprocess, time
+    try: was_open = "OUTLOOK.EXE" in subprocess.run(["tasklist", "/FI", "IMAGENAME eq OUTLOOK.EXE", "/NH"], capture_output=True, text=True, timeout=30).stdout.upper()
+    except Exception: was_open = True
     ns = win32com.client.Dispatch("Outlook.Application").GetNamespace("MAPI")   # starts Outlook if it is closed
+    if not was_open: time.sleep(90)                                    # just started: give the mailbox time to receive
     since = day - dt.timedelta(days=CFG["look_back_days"])
     restrict = f"[ReceivedTime] >= '{since:%m/%d/%Y} 12:00 AM'"
     stage = Path(tempfile.mkdtemp()); best = {}; ending = CFG.get("trusted_sender_ending", "").lower()
@@ -93,6 +97,8 @@ def fetch(day, dry=False):
         result[name] = {"status": "new", "received": received.isoformat(timespec="minutes")}
         if dry: continue
         if dest.exists():
+            try: open(dest, "a").close()
+            except OSError: raise PermissionError(f"{name} is open in Excel: close it and run again")
             old = ARCHIVE / dt.date.fromtimestamp(dest.stat().st_mtime).isoformat(); old.mkdir(parents=True, exist_ok=True)
             shutil.move(str(dest), old / name)
         shutil.copy(src, dest); os.utime(dest, (received.timestamp(), received.timestamp()))   # file date = when the email arrived
