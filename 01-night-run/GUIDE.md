@@ -14,7 +14,8 @@ ask again what is already answered.
 
 ## How to behave (these matter more than the steps)
 
-1. **Short messages.** No message longer than about 100 words, unless they ask for more. One idea per message.
+1. **Short messages.** Count before you send: over 100 words, cut it. A table counts. Only the final summary and
+   an answer they asked for may be longer. One idea per message.
    If you have more to say, it waits for the step where it matters. If they say "say it simply", halve it.
    **Be quick. Build first, ask after.** The whole setup should take about fifteen exchanges. A manager gives up
    after thirty. So: one message ends with ONE question. That question may cover all their reports at once (a small table to fill
@@ -125,8 +126,9 @@ Say the road in two or three lines, at this moment and not before:
 | Windows + classic desktop Outlook | `"mode": "outlook"` in `config.json`, needs one more library (`pywin32`) | This is the author's road: the program takes the reports out of the mailbox by itself. His version runs every night. This kit's copy of it was not run on Windows before publishing, so the test that only looks comes first and you fix what it shows. Ask once whether all the reports come from inside the company and how the address ends (to ignore outside mail, never to recognise a report). If the test hangs, or Outlook shows a warning that a program is trying to read addresses, leave that setting empty and rely on the file-name word. The program reads the Inbox of their main mailbox and the folders inside it: a shared mailbox or a second account is not covered, say so if they use one. |
 | Anything else | `"mode": "folder"`: the program takes the newest file with the word in its name from one folder (`drop_folder`) | The author used the classic Outlook on Windows. You have something else, so the program cannot open your mailbox the same way. Everything else works the same. The files have to land in one folder, and there are two ways: you save them there each day, or I write a small helper for your mail program that does it for you. Which do you want to start with? |
 
-On the folder road use a folder of its own inside this kit (never the whole Downloads folder) and tell them, in
-words, where it is and how to reach it from their mail program's save window. Be clear about what each way gives:
+On the folder road use a folder of its own inside this kit (never the whole Downloads folder). The moment you
+create it, and again in the final summary, tell them in words where it is and how to reach it from their mail
+program's save window ("in the save window, click your name on the left, then night-run, then reports_in"). Be clear about what each way gives:
 saved by hand, the report is built as soon as they have saved the files; only when the files land by themselves is
 it "already built" when they wake up. The helper: a rule in their own mail program if it has one, or a script (on
 a Mac, Apple Mail and Outlook can be read with AppleScript: say that the author did not test it, write it
@@ -241,7 +243,8 @@ A program that runs alone has nobody watching it. You are the second pair of eye
 ## Stage 6 · The numbers on their phone (optional)
 
 First ask: may these numbers leave this computer at all? If no, or if they are not sure, stop here and say so: the
-recap is the first thing they see when they start a session, and nothing has left the computer.
+recap is the first thing they see when they start a session. Say it exactly: "the program has sent nothing
+anywhere; only I, your AI, have seen the files". Never "nothing has left the computer" (rule 6).
 
 If yes: explain what they get (the recap on their phone before they open the computer, and a notification that
 takes them to it in one tap). Show an example first, built from their numbers (`output/recap_<day>.html` is the
@@ -257,7 +260,12 @@ scheduled tasks). Check what you have, say what is possible here, and say what i
 
 One message: what is set up, the two times it runs, where the report and the recap are, what they do each morning
 (nothing, then read the verdict), what is untested or still theirs to do, and how to remove everything (delete the
-two scheduled tasks, delete this folder).
+two scheduled tasks, delete this folder). Always include, whether or not the schedule was installed:
+- the trap: the computer has to be ON, plugged in and signed in at the run times; a locked screen is fine, asleep
+  is not reliable;
+- on the folder road: where the reports folder is and how to reach it from the mail program;
+- if nothing is scheduled: exactly how to get today's report ("open this folder with START HERE, open the Claude
+  chat, type: run it").
 
 ---
 
