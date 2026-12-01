@@ -9,12 +9,12 @@ from openpyxl import load_workbook
 
 HERE = Path(__file__).parent; OUT, INPUT = HERE / "output", HERE / "input"
 STATE = OUT / "review_state.json"
-run = json.load(open(OUT / "last_run.json")) if (OUT / "last_run.json").exists() else None
-state = json.load(open(STATE)) if STATE.exists() else {}
+run = json.load(open(OUT / "last_run.json", encoding="utf-8")) if (OUT / "last_run.json").exists() else None
+state = json.load(open(STATE, encoding="utf-8")) if STATE.exists() else {}
 def review_key():
     """A run that rebuilt nothing has nothing new to review: the verdict of the last run that built stays valid."""
     if not run: return None
-    runs = [json.loads(l) for l in open(OUT / "run_log.jsonl").read().splitlines()] if (OUT / "run_log.jsonl").exists() else [run]
+    runs = [json.loads(l) for l in open(OUT / "run_log.jsonl", encoding="utf-8").read().splitlines()] if (OUT / "run_log.jsonl").exists() else [run]
     built = [r for r in runs if r.get("steps", {}).get("build") != "nothing new, not rebuilt"]
     return (built[-1] if built else run)["started"]
 
@@ -30,13 +30,13 @@ if "--close" in sys.argv:
     i = sys.argv.index("--close"); verdict, summary = sys.argv[i + 1].upper(), sys.argv[i + 2]
     assert verdict in ("OK", "CHECK"), "verdict must be OK or CHECK"
     state[review_key()] = {"verdict": verdict, "summary": summary, "closed": dt.datetime.now().isoformat(timespec="minutes")}
-    json.dump(state, open(STATE, "w"), indent=1); print("recorded:", verdict, "-", summary); sys.exit(0)
+    json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1); print("recorded:", verdict, "-", summary); sys.exit(0)
 
 if not run: sys.exit("No run to review: output/last_run.json is missing.")
 day = dt.date.fromisoformat(run["day"]); yest = (day - dt.timedelta(days=1)).isoformat()
 print(f"FACT SHEET for the run of {run['day']}  (<> marks two numbers that differ)\n")
 print("1. THE RUNS")
-for line in open(OUT / "run_log.jsonl").read().splitlines()[-4:]:
+for line in open(OUT / "run_log.jsonl", encoding="utf-8").read().splitlines()[-4:]:
     r = json.loads(line); print(f"   {r['started']}  day {r['day']}  status: {r['status']}  {r['steps']}")
 
 print("\n2. THE INPUT FILES")
@@ -75,7 +75,7 @@ else:
 print("\n5. THE RECAP")
 rec = OUT / f"recap_{run['day']}.json"
 if rec.exists():
-    j = json.load(open(rec)); tt = j["total"]
+    j = json.load(open(rec, encoding="utf-8")); tt = j["total"]
     print(f"   {tt['sold']} sold of {tt['target']}, forecast {tt['forecast']}, behind: {', '.join(j['behind']) or 'nobody'}{'' if tt['sold'] == sum(mtd.values()) else '  <>'}")
 else: print("   no recap for the run day  <>")
 print("\nTo record the verdict:  review_pack.py --close OK|CHECK \"one line\"")

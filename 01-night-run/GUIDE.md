@@ -116,7 +116,8 @@ daily report, its name in their words and how often it comes (several times a da
 
 **Message 2**: ask them to put one recent copy of each report into `my_files/` (create it, with their yes), plus
 their own daily report if they have one. Then read the file NAMES and propose, for each report, the word that
-identifies it. Ask them to confirm that word is in the name every time (they can look at two old emails).
+identifies it. Pick a word that no other attachment they receive would carry ("SellOut", not "report"), and keep
+the file kind as it arrives (an Excel report stays `.xlsx`, a CSV stays `.csv`) in the name you give it in the settings. Ask them to confirm that word is in the name every time (they can look at two old emails).
 
 Files will live inside this folder (`input/` current copy, `archive/` old ones, `output/` reports).
 
@@ -124,7 +125,7 @@ Choose the road and say it:
 
 | What they have | Road | Say |
 |---|---|---|
-| Windows + classic desktop Outlook | `"mode": "outlook"` in `config.json`, needs one more library (`pywin32`) | This is the author's road. His version runs every night. This kit's copy of it was not tested on Windows before publishing, so the test that only looks comes first and you fix what it shows. Ask once whether all the reports come from inside the company and how the address ends (to ignore outside mail, never to recognise a report). |
+| Windows + classic desktop Outlook | `"mode": "outlook"` in `config.json`, needs one more library (`pywin32`) | This is the author's road. His version runs every night. This kit's copy of it was not tested on Windows before publishing, so the test that only looks comes first and you fix what it shows. Ask once whether all the reports come from inside the company and how the address ends (to ignore outside mail, never to recognise a report). If the test hangs, or Outlook shows a warning that a program is trying to read addresses, leave that setting empty and rely on the file-name word. The program reads the Inbox of their main mailbox and the folders inside it: a shared mailbox or a second account is not covered, say so if they use one. |
 | Anything else | `"mode": "folder"`: the program takes the newest file with the word in its name from one folder (`drop_folder`) | The author used classic Outlook on Windows. You have something else, so the program cannot open your mailbox the same way. The attachments land in one folder and the program takes them from there. |
 
 On the folder road use a folder of its own inside this kit (never the whole Downloads folder), and help the files
@@ -194,8 +195,7 @@ files? Offer to show the technical details; do not show them unasked. Do not bun
   (`schtasks /query /tn "NightRun-Evening" /xml`) and check two things: the logon type is interactive (Outlook
   needs their session), and the start time carries no time zone offset. If it does, set the trigger's
   `StartBoundary` again as plain local time (`2026-01-01T22:30:00`), or the run drifts by an hour when the clocks
-  change. The computer may be on or asleep, plugged in, signed in (locked is fine). Check after the first night
-  that it really woke up.
+  change. Before you register the tasks, check that the program is really there (`Test-Path "$ws\.venv\Scripts\pythonw.exe"`).
 - Mac: two `launchd` agents in `~/Library/LaunchAgents` (they run while the person is logged in).
 - Linux: two `cron` lines.
 If they said install: start one by hand once and show that it ran. If they said only prepare: write the files into

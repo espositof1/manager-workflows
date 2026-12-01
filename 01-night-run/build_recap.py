@@ -61,10 +61,14 @@ wb = Workbook(); ws = wb.active; ws.title = "Daily report"
 ws.append(["Area", "Yesterday", "Sold (month to date)", "Target", "Forecast", "Status", "Units older than 90 days", "My forecast"])
 for x in areas: ws.append([x["area"], x["yesterday"], x["sold"], x["target"], x["forecast"], x["status"], x["old_stock"], x["my_forecast"]])
 ws.append(["Total", total["yesterday"], total["sold"], total["target"], total["forecast"], "", total["old_stock"], None])
-wb.save(out / f"Daily_report_{DAY}.xlsx")
+target = out / f"Daily_report_{DAY}.xlsx"
+if target.exists():
+    try: open(target, "a").close()
+    except OSError: sys.exit(f"{target.name} is open in Excel: close it and run again")
+wb.save(target)
 
 data = {"date": DAY.isoformat(), "retail_file_is_for": retail_dates[-1] if retail_dates else None, "areas": areas, "total": total, "checks": checks, "behind": [x["area"] for x in areas if x["status"] == "behind"]}
-json.dump(data, open(out / f"recap_{DAY}.json", "w"), indent=1)
+json.dump(data, open(out / f"recap_{DAY}.json", "w", encoding="utf-8"), indent=1)
 
 tr = "".join(f'<tr><td>{x["area"]}</td><td>{x["yesterday"]}</td><td>{x["sold"]}</td><td>{x["target"]}</td><td>{x["forecast"]}</td>'
              f'<td class="{"ok" if x["status"] == "on track" else "late"}">{x["status"]}</td></tr>' for x in areas)
@@ -84,5 +88,5 @@ ul{{list-style:none;padding:0;font-size:14px;color:#1F7A4A}}.n{{font-size:12px;c
 <table><tr><th>Area</th><th>Yest.</th><th>Sold</th><th>Target</th><th>Forecast</th><th>Status</th></tr>{tr}</table>
 <p><b>Needs attention:</b> {", ".join(data["behind"]) or "nothing"} · {total["old_stock"]} units older than 90 days.</p>
 <ul>{ck}</ul><p class="n">SoVi is an invented company. None of these numbers are real.</p>"""
-open(out / f"recap_{DAY}.html", "w").write(html)
+open(out / f"recap_{DAY}.html", "w", encoding="utf-8").write(html)
 print(json.dumps(data, indent=1)); sys.exit(0 if all(checks.values()) else 1)

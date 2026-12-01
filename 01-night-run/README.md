@@ -59,7 +59,8 @@ It answers CHECK: the report of the 20th repeats the sales of the 18th. The prog
 
 Status: the sample, folder mode and the guided setup are tested on a Mac (2026-12-01). Outlook mode follows, step by
 step, a version that runs every night on a real Windows laptop, and its logic was run against a simulated mailbox,
-but this file has NOT been run on Windows yet: the test that only looks comes first.
+but this file has NOT been run on Windows yet: the test that only looks comes first. It reads the Inbox of the
+main mailbox and the folders inside it; a shared mailbox or a second account is not covered.
 The new Outlook, Outlook for Mac and other mail programs cannot be driven this way: use `"mode": "folder"` and let
 the attachments land in one folder (`drop_folder`). Folder mode is tested (2026-12-01).
 Ask your IT before reading a work mailbox with a program, even a read-only one.
