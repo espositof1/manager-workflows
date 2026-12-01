@@ -57,8 +57,9 @@ It answers CHECK: the report of the 20th repeats the sales of the 18th. The prog
    missed start.
 4. The computer stays ON and plugged in, signed in to Windows (a locked screen is fine). Asleep is not reliable.
 
-Status: demo mode is tested end to end, including the review by an unattended Claude (2026-11-30). Outlook mode
-follows a pattern that runs every night on a real laptop, but this file has NOT been tested on Windows yet.
+Status: the sample, folder mode and the guided setup are tested on a Mac (2026-12-01). Outlook mode follows, step by
+step, a version that runs every night on a real Windows laptop, and its logic was run against a simulated mailbox,
+but this file has NOT been run on Windows yet: the test that only looks comes first.
 The new Outlook, Outlook for Mac and other mail programs cannot be driven this way: use `"mode": "folder"` and let
 the attachments land in one folder (`drop_folder`). Folder mode is tested (2026-12-01).
 Ask your IT before reading a work mailbox with a program, even a read-only one.

@@ -180,7 +180,9 @@ Next message, and nothing is written before they answer it: say in plain words w
 program at those times; to remove them, I delete those two entries") and ask one question: install now, or only prepare the
 files? Offer to show the technical details; do not show them unasked. Do not bundle this with any other change.
 - Windows: Task Scheduler, two daily tasks running `.venv\Scripts\pythonw.exe run_daily.py`, "Start in" = this
-  folder, run only when the user is logged on, start as soon as possible after a missed start.
+  folder. Settings the author's own tasks use: run only when the user is logged on (Outlook needs their session);
+  wake the computer to run; start as soon as possible after a missed start; allowed on battery; stop if it runs
+  longer than 40 minutes; a daily start time with no time zone offset, so it follows the clock when it changes.
 - Mac: two `launchd` agents in `~/Library/LaunchAgents` (they run while the person is logged in).
 - Linux: two `cron` lines.
 If they said install: start one by hand once and show that it ran. If they said only prepare: write the files into

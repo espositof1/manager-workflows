@@ -4,8 +4,9 @@ READ-ONLY on the mailbox: it saves attachments to disk. Nothing is sent, moved, 
   demo mode     the "mailbox" is sample_inbox/<date>/ (invented files, works on any computer)
   folder mode   the reports land in one folder (config "drop_folder"); the newest file whose name has the word wins.
                 Works with any mail program on any computer.
-  outlook mode  the classic desktop Outlook on Windows (pip install pywin32). Written from a pattern that runs
-                every night on a real laptop, but THIS file has not been tested on Windows yet.
+  outlook mode  the classic desktop Outlook on Windows (pip install pywin32). Follows, step by step, a version that runs
+                every night on a real laptop (Inbox and its folders, company senders, newest copy). THIS file
+                itself has not been run on Windows yet: do the test that only looks first (--dry-run).
 
 Rules that make it reliable:
   - a report is recognised by a word in the ATTACHMENT NAME, not by the sender (senders change on holidays)
@@ -37,23 +38,48 @@ def newest_folder(day):
             p = max(hits, key=lambda p: p.stat().st_mtime); found[name] = (p, dt.datetime.fromtimestamp(p.stat().st_mtime))
     return found
 
+def _sender_address(mail):
+    """Inside a company the sender often has no plain email address in Outlook (type 'EX'): ask for the real one."""
+    try:
+        if mail.SenderEmailType == "EX":
+            user = mail.Sender.GetExchangeUser()
+            if user is not None: return (user.PrimarySmtpAddress or "").lower()
+        return (mail.SenderEmailAddress or "").lower()
+    except Exception:
+        return ""
+
 def newest_outlook(day):
     import win32com.client                                             # Windows only
-    ns = win32com.client.Dispatch("Outlook.Application").GetNamespace("MAPI")
+    ns = win32com.client.Dispatch("Outlook.Application").GetNamespace("MAPI")   # starts Outlook if it is closed
     since = day - dt.timedelta(days=CFG["look_back_days"])
-    items = ns.GetDefaultFolder(6).Items.Restrict(f"[ReceivedTime] >= '{since:%m/%d/%Y} 12:00 AM'")   # 6 = Inbox
-    items.Sort("[ReceivedTime]", True)                                 # newest first
-    stage = Path(tempfile.mkdtemp()); found = {}; ending = CFG.get("trusted_sender_ending", "").lower()
-    for mail in items:
-        t = getattr(mail, "ReceivedTime", None)
-        if t is None: continue
-        if ending and not str(getattr(mail, "SenderEmailAddress", "")).lower().endswith(ending): continue
-        for att in mail.Attachments:
-            for name, word in CFG["reports"].items():
-                if name not in found and word.lower() in att.FileName.lower() and att.FileName.lower().endswith((".xlsx", ".xls")):
-                    att.SaveAsFile(str(stage / name))                  # the only thing done to the mailbox: a read
-                    found[name] = (stage / name, dt.datetime(t.year, t.month, t.day, t.hour, t.minute, t.second))
-        if len(found) == len(CFG["reports"]): break
+    restrict = f"[ReceivedTime] >= '{since:%m/%d/%Y} 12:00 AM'"
+    stage = Path(tempfile.mkdtemp()); best = {}; ending = CFG.get("trusted_sender_ending", "").lower()
+    skip = {"deleted items", "junk email", "drafts", "sent items", "outbox"}
+
+    def walk(folder):                                                  # the Inbox and every folder inside it
+        if folder.Name.lower() in skip: return
+        try:
+            for mail in folder.Items.Restrict(restrict):
+                try:
+                    if mail.Class != 43 or mail.Attachments.Count == 0: continue      # 43 = a normal email
+                    t = mail.ReceivedTime; received = dt.datetime(t.year, t.month, t.day, t.hour, t.minute, t.second)
+                    for i in range(1, mail.Attachments.Count + 1):
+                        att = mail.Attachments.Item(i); fname = (att.FileName or "").lower()
+                        for name, word in CFG["reports"].items():
+                            if word.lower() in fname and fname.endswith((".xlsx", ".xls", ".csv")) and (name not in best or received > best[name][1]):
+                                if ending and not _sender_address(mail).endswith(ending): continue
+                                best[name] = (att, received)
+                except Exception:
+                    continue                                           # one odd item never stops the run
+        except Exception:
+            pass
+        for sub in folder.Folders: walk(sub)
+
+    walk(ns.GetDefaultFolder(6))                                       # 6 = Inbox
+    found = {}
+    for name, (att, received) in best.items():
+        att.SaveAsFile(str(stage / name))                              # the only thing done to the mailbox: a read
+        if (stage / name).stat().st_size > 0: found[name] = (stage / name, received)
     return found
 
 def fetch(day, dry=False):
