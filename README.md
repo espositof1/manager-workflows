@@ -17,6 +17,7 @@ Every workflow runs first on invented sample data, so you see it work before any
 | # | Workflow | What you get | Download |
 |---|---|---|---|
 | 01 | [The Night Run](01-night-run/) | Your morning report, built before you wake up. The AI never opens your mailbox. | [night-run.zip](https://github.com/espositof1/manager-workflows/releases/download/kits/night-run.zip) |
+| 02 | [A memory that updates itself](02-memory/) | Your AI starts where you stopped, finds past work and learns while you sleep. | No download: [paste one line](02-memory/) |
 
 More are coming, one at a time.
 
