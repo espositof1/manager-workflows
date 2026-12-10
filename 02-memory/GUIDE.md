@@ -19,9 +19,10 @@ same result on what they have, and say plainly what you could not test.
 6. Start by checking whether this folder is already on GitHub (look for a hidden `.git` folder and a github.com
    address). Tell them what you found. If it is not, begin with "Before you start".
 7. Wherever you need a yes or a no, say so in the question.
-8. Keep each reply under 100 words unless they ask for more.
+8. Keep each reply under 80 words, lists included, unless they ask for more. Count before you send.
 9. After part 1 they open a new session. Tell them to say "good morning" there and then "carry on with the guide".
    When they do, reopen `MEMORY_GUIDE.md` and go to the next part.
+   A "good morning" that answers with where they stopped confirms part 1: save it before you start part 2.
 
 Each section below is an instruction written in the manager's voice. Follow it as if they had just typed it.
 
