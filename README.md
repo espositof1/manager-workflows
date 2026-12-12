@@ -21,6 +21,14 @@ Every workflow runs first on invented sample data, so you see it work before any
 
 More are coming, one at a time.
 
+## Quick wins
+
+One small result in five minutes. No download: you paste one line and your Claude does the rest.
+
+| Quick win | What you get |
+|---|---|
+| [Good morning](quick-wins/good-morning/) | Your AI opens every session by telling you where you stopped. |
+
 New to Claude Code? The free setup is at [espositofilippo.com/start](https://espositofilippo.com/start) (Day 1 and Day 2 are enough).
 The story behind each workflow is at [espositofilippo.com/workflows](https://espositofilippo.com/workflows).
 
