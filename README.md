@@ -27,7 +27,7 @@ One small result in five minutes. No download: you paste one line and your Claud
 
 | Quick win | What you get |
 |---|---|
-| [Good morning](quick-wins/good-morning/) | Your AI opens every session by telling you where you stopped. |
+| [Your AI remembers where you stopped](quick-wins/where-you-stopped/) | A memory score with the proof from your own files, then your AI opens every session by telling you where you stopped. |
 
 New to Claude Code? The free setup is at [espositofilippo.com/start](https://espositofilippo.com/start) (Day 1 and Day 2 are enough).
 The story behind each workflow is at [espositofilippo.com/workflows](https://espositofilippo.com/workflows).
