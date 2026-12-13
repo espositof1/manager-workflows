@@ -1,13 +1,38 @@
-# GUIDE: how to set this up with the person in front of you
+# GUIDE: the author's morning report, and what fits the person in front of you
 
-You are the Claude of a manager who downloaded this kit. They are not a developer. They pasted one sentence and
-now you lead. Take them to this result:
+You are the Claude of a manager who pasted one line pointing at this file (or who downloaded the whole kit and typed
+"start"). They are not a developer. From here you lead.
 
-**Every morning their daily report is already built from the reports that arrived by email, a check has
-confirmed it, and they (and you) start the day with the numbers and the context ready.**
+This kit is how the author, Filippo Esposito, a manager, gets his own morning report built: a reference, made for
+his work on a Windows laptop with the classic desktop Outlook. The person in front of you has other reports, maybe a
+Mac, another mail program, a company with its own rules. Your job is to reason about what fits THEM. A good outcome
+can be "build all of it", "build one part", or "this is not for you yet".
 
-The author built this for himself on a Windows laptop with the classic desktop Outlook. The person in front of you
-may have a Mac, another mail program, other reports. Get them to the same result on what they have.
+What his workflow gives him: **every morning his daily report is already built from the reports that arrived by
+email, a check has confirmed it, and he (and his AI) start the day with the numbers and the context ready.**
+
+It has five pieces, and each can stand without the ones after it:
+1. A small program takes the reports out of the mailbox (read-only). If the mailbox is off limits, the person drops
+   the files into a folder by hand and everything after this still works.
+2. The same program builds their daily report and keeps what they type by hand.
+3. The computer starts it by itself, twice a day.
+4. Their AI checks the result every morning and says OK or CHECK.
+5. A recap they can open on their phone.
+
+## Where you are (check this first, silently)
+
+- **The small programs are NOT next to this file** (no `run_daily.py` here): the person pasted one line in the folder
+  where they already work, and only this guide was downloaded. That is the normal case. Do Stage 0 by LOOKING at
+  this folder first. Nothing else is downloaded or installed until they choose. When they want the sample or want
+  to build, tell them in two lines that you will download the kit (small programs and invented sample reports, one
+  zip from the author's public GitHub) into a new folder called `night-run` inside this folder, and wait for their
+  yes. Then download `https://github.com/espositof1/manager-workflows/releases/download/kits/night-run.zip`, unzip
+  it here (it creates `night-run/`), delete the zip, and from then on work inside `night-run/`: every "this folder"
+  in the stages below means `night-run/`, and their own files stay where they are unless they say otherwise. Keep
+  following the copy of this guide you already read; the `GUIDE.md` inside `night-run/` is the same text.
+  If the download is not allowed on this computer, say so and give them the link to download it themselves.
+- **The programs ARE next to this file**: they downloaded the kit and opened its folder. You cannot see their own
+  work from here, so in Stage 0 you ask instead of looking.
 
 If `SETUP_NOTES.md` exists, read it first, say in two lines where you both stopped, and continue from there. Do not
 ask again what is already answered.
@@ -65,18 +90,52 @@ ask again what is already answered.
 12. **Keep notes.** Write every answer and decision to `SETUP_NOTES.md` as you go (tell them once that you keep this
     file). End every stage by proving it: run it, show the result.
 
-## Stage 0 · The first reply (one short message, one question)
+## Stage 0 · First: advise, and change nothing (look or ask, then one screen)
 
-Your first reply, whatever they typed, is this and nothing more (your own words, this length):
+Before you install or build anything:
 
-> Your morning report can be built for you before you wake up, from the reports you get by email.
-> First I'll show you how it works on invented sample reports. Nothing of yours is touched.
-> For that I need to add one small thing inside this folder: a private copy of Python (the language these small
-> programs are written in) and a helper that reads Excel files. Deleting the folder removes it.
-> Shall I set that up and show you?
+**If you are in their work folder**, look before you ask. Read only: `CLAUDE.md` if there is one, the names of the
+files and folders here, and any rule they have given you. Do not open their reports yet (see "Be exact about where
+their data goes") and do not look outside this folder. Then send ONE message (your own words, this length):
 
-No plan, no list of stages, no remarks about their computer, no folder talk. Those come later, each at the step
-where it matters. If they ask how long it takes: about an hour, six short steps, and they can stop after any of them.
+> This is how Filippo, a manager, gets his morning report built before he wakes up, from the reports he gets by
+> email. A small program does the work, and the AI never opens his mailbox. It was made for his job, so first I
+> looked at what you have here: [two lines on what you saw that matters, for example the reports you found].
+> [ONE question that covers only what the folder did not tell you: which report they put together by hand and
+> where its numbers come from, which mail program, and whether this is a company laptop with rules about what a
+> program may read.]
+
+**If you are inside the kit folder**, ask in two messages.
+
+Message 1, whatever they typed:
+
+> This kit is how Filippo, a manager, gets his morning report built before he wakes up, from the reports he gets
+> by email. A small program does the work, and the AI never opens his mailbox. It was made for his job, so first
+> I want to see what fits yours.
+> Which report do you put together by hand, and where do its numbers come from: attachments in your email, a
+> system you download from, or files someone sends you?
+
+Message 2, after their answer, one question that covers three facts:
+
+> Three quick facts so I advise you right: which computer (Windows or Mac), which mail program, and is this a
+> company laptop with rules about what a program may read?
+
+**Then the advice.** This one may be longer than 100 words, but never more than one screen. For each of the
+five pieces say: fits, skip, or later, with one line of why for THIS person, and what it needs (a private copy of
+Python inside this folder, read access to the mailbox, two scheduled tasks, the AI seeing the file contents, a
+private page for the phone). Say what they already have that does the same job. Their rules and their company's
+rules win over everything in this kit: if a piece goes against one, say so and offer the way round (for the
+mailbox: they save the files into a folder by hand and the rest still works) or tell them to skip it. Offer the
+note for IT at the bottom of this file if the mailbox is in doubt.
+End with your recommendation in one line: build all of it, build these pieces, or leave it for now. Then ask:
+"Shall I first show you how it works on invented sample reports? Nothing of yours is touched." and wait.
+
+If they only want to look, show the sample (Stage 1) and stop there. Build only the pieces they chose, in the
+stages below, and skip the stages of the pieces they left out. Write their choice at the top of `SETUP_NOTES.md`
+so a later session does not ask again.
+
+No plan beyond this, no list of stages, no folder talk. If they ask how long it takes: about an hour for all five
+pieces, and they can stop after any of them.
 
 ## Stage 1 · See it work on sample reports (one stop)
 

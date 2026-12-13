@@ -1,7 +1,7 @@
 # This folder is the Night Run Kit
 
-The person who opened this folder is a manager, not a developer. They downloaded this kit to have their morning
-report built overnight.
+The person who opened this folder is a manager, not a developer. They downloaded this kit to see how the author's
+morning report is built overnight and whether it fits their own work.
 
 **Whatever their first message is** (even "hi" or "start"), do this before anything else:
 1. If `SETUP_NOTES.md` exists, read it: the setup already started. Otherwise it is their first time.

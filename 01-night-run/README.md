@@ -1,12 +1,25 @@
 # The Night Run Kit
 
-**Your morning report, built before you wake up.** About one hour to set up. One sentence to paste.
+**How my morning report builds itself, as an example you can copy.**
 
-Reports arrive by email. A small program takes them out of the mailbox at night and builds your daily report.
-In the morning your AI checks the result and tells you OK or CHECK. The AI never opens your mailbox.
+Reports arrive by email. A small program takes them out of the mailbox at night and builds my daily report.
+In the morning my AI checks the result and tells me OK or CHECK. The AI never opens my mailbox.
+
+It was built for my work, and yours is different. So don't copy it blind: let your own AI read it and tell you what fits.
+
+**How to use it.** Open Claude Code in the folder where you work and paste this one line:
+
+```
+Download https://raw.githubusercontent.com/espositof1/manager-workflows/main/01-night-run/GUIDE.md into this folder as NIGHT_RUN_GUIDE.md. Then read that file word for word and follow it.
+```
+
+Your Claude reads how my workflow works, looks at what you have, and tells you which parts fit you and which to skip.
+It changes nothing until you choose. The small programs are downloaded only if you decide to build, and it asks first.
+
+Prefer to have the whole kit on your computer first? [Download it with one click](https://github.com/espositof1/manager-workflows/releases/download/kits/night-run.zip), open the folder, open the Claude chat and type **start**.
 
 What you get:
-- **The guide your Claude follows** (`GUIDE.md`): it asks you one question at a time and sets everything up with you
+- **The guide your Claude follows** (`GUIDE.md`): it advises first, then sets up the parts you chose, one question at a time
 - **Three sample mornings** on invented data, so you see it work before anything of yours is touched
 - **A daily report layout** to start from if you don't have one (`template/`)
 - **The morning check** (`REVIEW.md`): your AI counts again and says OK or CHECK in one line

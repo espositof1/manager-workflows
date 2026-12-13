@@ -1,23 +1,21 @@
 # Manager workflows
 
-Real workflows I run in my day job as a country manager, packed so you can run them too.
+Real workflows I run in my day job as a country manager, shared as examples you can copy.
 I can't code. Every one of these was built by telling an AI what I wanted in plain words.
 
-Each folder is one workflow. Each one works the same way, four clicks and one word:
+Each folder is one workflow, and each one starts the same way:
 
-1. **Click the download link** in the table. A zip lands in your Downloads.
-2. **Unzip it** (Windows: right-click, Extract All. Mac: double-click).
-3. **Double-click START HERE** inside the folder. VS Code opens with the folder loaded.
-4. **Open the Claude chat and type `start`.** Your Claude reads the guide in the folder and leads from there, one
-   question at a time, on your computer, with your files.
+1. **Open Claude Code in the folder where you work.**
+2. **Paste the one line** you find on the workflow's page.
+3. **Your Claude reads how I do it, looks at what you have, and tells you which parts fit you.** It changes
+   nothing until you choose, and it builds only the parts you pick.
 
-Each folder also has a `START HERE.pdf` with the same steps in pictures, and what to do if a step goes wrong.
-Every workflow runs first on invented sample data, so you see it work before anything of yours is touched.
+They were built for my work, and yours is different. "Take one part" and "not for you yet" are good answers.
 
-| # | Workflow | What you get | Download |
+| # | Workflow | What it is | How to start |
 |---|---|---|---|
-| 01 | [The Night Run](01-night-run/) | Your morning report, built before you wake up. The AI never opens your mailbox. | [night-run.zip](https://github.com/espositof1/manager-workflows/releases/download/kits/night-run.zip) |
-| 02 | [A memory that updates itself](02-memory/) | Your AI starts where you stopped, finds past work and learns while you sleep. | No download: [paste one line](02-memory/) |
+| 01 | [The Night Run](01-night-run/) | My morning report builds itself. The AI never opens my mailbox. | [Paste one line](01-night-run/) |
+| 02 | [A memory that updates itself](02-memory/) | The system that keeps my AI's memory up to date while I sleep. | [Paste one line](02-memory/) |
 
 More are coming, one at a time.
 
