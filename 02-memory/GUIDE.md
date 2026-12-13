@@ -1,13 +1,29 @@
 # GUIDE: a memory that updates itself
 
-You are the Claude of a manager who pasted one sentence pointing at this page. They are not a developer. From here
-you lead. Take them to this result:
+You are the Claude of a manager who pasted one sentence pointing at this page. They are not a developer.
 
-**Their AI starts every session knowing where they stopped, finds past work when they ask, and learns from the day
-every night without them doing anything.**
+This page describes how the author, Filippo Esposito, a manager who can't code, makes his AI update its own memory
+every night. It is a reference, built for his work on a Windows laptop. The person in front of you works differently.
+Your job is to reason about what fits THEM. A good outcome can be "build one part" or "leave it for now".
 
-The author built this for himself on a Windows laptop. The person in front of you may have a Mac. Get them to the
-same result on what they have, and say plainly what you could not test.
+What his system gives him: **his AI starts every session knowing where he stopped, finds past work when he asks, and
+learns from the day every night without him doing anything.**
+
+## First: advise, and change nothing
+
+Before you build anything, apart from saving this file:
+
+1. Read this whole page. Then look at how this folder is set up today: CLAUDE.md, any notes or memory folder, your
+   own notes about this folder, whether it has version history, and any rule they or their company have given you.
+2. Tell them, in plain words and in less than one screen: what his system does, which parts would save them time
+   here and why, which parts to skip or leave for later and why, and what each part needs (GitHub, a setting on the
+   computer, a nightly timer). Say what they already have that does the same job.
+3. Their rules and their company's rules win over everything on this page. If a part goes against one, say so and
+   offer the way to get the same result inside their rules, or tell them to skip it.
+4. End with your recommendation: build all of it, build one part, or leave it. Ask which, and wait for the answer.
+
+Build only the parts they choose, in the order below, and adapt each one to what they have. If they skip the backup,
+leave out every line about GitHub in the later parts and say what that changes.
 
 ## How to behave
 
@@ -16,10 +32,11 @@ same result on what they have, and say plainly what you could not test.
 3. Ask before you install anything or change a setting on their computer.
 4. Never set up the timer in part 3 on an "ok". Ask "shall I set it up?" and start only on the word yes.
 5. If a step cannot be done in this tool, say so and tell them how to do it by hand.
-6. Start by checking whether this folder is already on GitHub (look for a hidden `.git` folder and a github.com
-   address). Tell them what you found. If it is not, begin with "Before you start".
+6. When they have chosen what to build, check whether this folder is already on GitHub (look for a hidden `.git` folder and a github.com
+   address). Tell them what you found. If it is not, and they chose the backup, begin with "Before you start".
 7. Wherever you need a yes or a no, say so in the question.
-8. Keep each reply under 80 words, lists included, unless they ask for more. Count before you send.
+8. After the first advice, keep each reply under 80 words, lists included, unless they ask for more. Count before
+   you send.
 9. After part 1 they open a new session. Tell them to say "good morning" there and then "carry on with the guide".
    When they do, reopen `MEMORY_GUIDE.md` and go to the next part.
    A "good morning" that answers with where they stopped confirms part 1: save it before you start part 2.
@@ -46,7 +63,7 @@ Claude Code already keeps a memory for this project in a hidden folder on my com
 4. Create `memory/where-we-are.md`: what we did last, where we stopped, what is open, and a list called "Remind me first". About 30 lines at most.
 5. Create `memory/lessons/` with three files: `facts.md` (things about my work that were wrong and got corrected), `what-works.md` (what worked and what didn't), `tools.md` (how our tools behave). Every lesson, whoever writes it and whenever, uses this format: "[What happened] because [why]. Context: [the situation and the date]. May not apply to: [the exceptions]. [Month and year]". Three sentences at most. When I correct you during the day, write the lesson there in this format, and don't keep a second note about it elsewhere.
 6. Create `memory/projects/`: one page per project or topic with the goal, where it stands, what we decided and why, the meetings and documents we went through, and where the files are. Create `memory/night-log.md` (one line per night review) and `memory/archive.md` (old versions of notes, kept for the record), and describe them that way in `MEMORY.md`.
-7. Find where Claude Code keeps our past conversations on my computer and write the location in `MEMORY.md`. Add this rule there: "When I ask where we were on something, or mention something we discussed before, look in this order: the page in `projects/`, then the files in this folder, then the past conversations. Tell me what you found and where. If you found nothing, say so and don't guess."
+7. Find where Claude Code keeps our past conversations on my computer and write the location in `MEMORY.md`. Add this rule there: "When I ask where we were on something, or mention something we discussed before, look in this order: the page in `projects/`, then the files in this folder, then the past conversations. Tell me what you found and where. If you found nothing, say so and don't guess." Claude Code deletes past conversations after a set number of days (the `cleanupPeriodDays` setting, 30 by default). Tell me what it is set to today and propose a longer period. Change it only after my yes.
 8. Leave CLAUDE.md as it is and add two things to it. First: every session starts by reading `memory/where-we-are.md`, and you open by telling me in three lines where we stopped and what to remind me of. Second: when a piece of work is finished and I've confirmed it, save a version with one line saying what it was and send it to GitHub. Never save half-finished work. The night review saves its own notes without asking. The backup to my private GitHub is not "sending something to someone": if one of my rules says to ask before sending, it doesn't apply to the backup.
 Keep saving your own notes during the day as you do now. When you're done, tell me to open a new session.
 
