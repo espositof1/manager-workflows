@@ -21,11 +21,12 @@ More are coming, one at a time.
 
 ## Quick wins
 
-One small result in five minutes. No download: you paste one line and your Claude does the rest.
+One small result at a time. No download: you paste one line and your Claude does the rest.
 
 | Quick win | What you get |
 |---|---|
 | [Your AI remembers where you stopped](quick-wins/where-you-stopped/) | A memory score with the proof from your own files, then your AI opens every session by telling you where you stopped. |
+| [The Handover: your first skill, built with you](quick-wins/the-handover/) | One task of your job, written down once as a skill, that your AI then does your way every time. |
 
 New to Claude Code? The free setup is at [espositofilippo.com/start](https://espositofilippo.com/start) (Day 1 and Day 2 are enough).
 The story behind each workflow is at [espositofilippo.com/workflows](https://espositofilippo.com/workflows).
