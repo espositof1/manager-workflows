@@ -27,6 +27,7 @@ One small result at a time. No download: you paste one line and your Claude does
 |---|---|
 | [Your AI remembers where you stopped](quick-wins/where-you-stopped/) | A memory score with the proof from your own files, then your AI opens every session by telling you where you stopped. |
 | [The Handover: your first skill, built with you](quick-wins/the-handover/) | One task of your job, written down once as a skill, that your AI then does your way every time. |
+| [First Connection: what your AI should be connected to](quick-wins/first-connection/) | A short list of the connections that would help your own job most, each with its reason and its cost. Then, if you want, one of them installed and tested with you. |
 
 New to Claude Code? The free setup is at [espositofilippo.com/start](https://espositofilippo.com/start) (Day 1 and Day 2 are enough).
 The story behind each workflow is at [espositofilippo.com/workflows](https://espositofilippo.com/workflows).
