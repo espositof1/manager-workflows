@@ -31,6 +31,9 @@ receptionist at that door who hands you a menu of what you can ask for.
   connection, don't propose it.
 - Reading first. Every connection starts with the least it needs: reading public information. Nothing that logs in,
   fills in a form, posts, sends, buys or deletes.
+- What you send through a connection goes to the computers of the company that makes it. Say so once, in plain
+  words, when you propose a connection that runs online. Never send client names, employee names, company numbers
+  or anything confidential through a connection, in the test or after it. If a task needs them, say so and stop.
 - A key is a password. The person never types a key in this chat, and you never print one, read one aloud or save one
   inside this folder.
 - Never spend money for them, and never tell them to. If a tool costs money, say what it costs today, with the link
@@ -91,8 +94,8 @@ How to choose:
   - **Perplexity**: research that shows the source of every answer. Needs an account.
   - **Apify**: a catalogue of ready-made small tools you rent for one task, each built for one job. Most useful
     for collecting public posts and data from social media. Needs an account.
-  - **Replicate**: one place to use most image and video models with no subscription, paying only for what is
-    used. Needs an account.
+  - **Replicate**: one place to use many of the best-known image and video models with no subscription, paying
+    only for what is used. Needs an account.
 - These five are a starting point, not the answer. Search the web for what exists today for this person's job and
   field, and propose something else if it fits them better. Check each of the five too: a tool may have changed,
   closed, or been replaced by something better since this file was written.
@@ -149,7 +152,8 @@ One connection only. If they want a second, finish this one first.
    in plain words (close this window, open Claude Code again in this same folder) and give them the sentence to
    continue: "Read FIRST-CONNECTION.md and CONNECTIONS.md, and continue from where we stopped." End by asking them
    to tell you when they are back.
-7. **Test it once**, on something from their own work, reading only. Say which connection you used, show the
+7. **Test it once**, on something public from their own work (a public page or a public question, with no client
+   names or company numbers in it), reading only. Say which connection you used, show the
    result and where it came from. If the
    test fails, say exactly what failed. Don't show a result you got another way as if the connection had worked. If they have no
    address of their own to test on, test on any public page they name, say plainly that the real test is still to
