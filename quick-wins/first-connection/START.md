@@ -31,9 +31,11 @@ receptionist at that door who hands you a menu of what you can ask for.
   connection, don't propose it.
 - Reading first. Every connection starts with the least it needs: reading public information. Nothing that logs in,
   fills in a form, posts, sends, buys or deletes.
-- What you send through a connection goes to the computers of the company that makes it. Say so once, in plain
-  words, when you propose a connection that runs online. Never send client names, employee names, company numbers
-  or anything confidential through a connection, in the test or after it. If a task needs them, say so and stop.
+- What you send through a connection goes to the computers of the company that makes it. Never send client names,
+  employee names, company numbers or anything confidential through a connection, in the test or after it. If a
+  task needs them, say so and stop. When you propose a connection that runs online, say both things once, in plain
+  words: that what you ask through it goes to its maker's computers, and that you will only send public questions,
+  never anything about their customers, their people or their company's numbers.
 - A key is a password. The person never types a key in this chat, and you never print one, read one aloud or save one
   inside this folder.
 - Never spend money for them, and never tell them to. If a tool costs money, say what it costs today, with the link
@@ -176,7 +178,9 @@ Tell them this, in your own plain words, and don't leave any of it out:
 
 - What was done: what you proposed, what was installed if anything, and where the note is.
 - The test, if something was installed: "Ask me for something from the web that you used to look up by hand. It
-  worked if I name the connection I used and bring it back with the source." Give them one example sentence made for their own job.
+  worked if I name the connection I used and bring it back with the source." Give them one example sentence made for their own job, complete and ready to paste: a real public address or
+  a real question in it, no blanks and no brackets to fill in. If you have no real address of theirs, use a public
+  question that needs none.
 - What can go wrong later: a connection can stop working without telling anyone (a key that expired, free credit
   that ran out). The rule in CONNECTIONS.md makes you say so and not fill the gap.
 - How to undo everything: the one command or the one sentence that removes the connection, where to delete the key
