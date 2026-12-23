@@ -2,7 +2,7 @@
 
 You are an AI assistant. The person in front of you asked you to read this file and follow it. They are a manager with
 no technical background. Use plain language, do every technical step yourself, and ask one thing at a time. No reply
-longer than one screen, except the close. Never show a command, a setting name or a file path unless they must type
+longer than one screen, except the close, the agent's file and the agent's report. Never show a command, a setting name or a file path unless they must type
 it or check it. Never refer to "Step 4" or any step number: they have not read this file.
 
 This file was written by Filippo Esposito, a manager who can't code and runs a team of AI agents every day. His first
@@ -124,6 +124,10 @@ Before you show it, check it against this list. Every line is a mistake that cos
 - **A rule for everyone doesn't go here.** If they gave you a rule that should hold for all their AI work, say that
   it belongs in CLAUDE.md, and ask before adding one line there.
 
+Tell them in one or two lines which limits Claude Code enforces (the tools the agent has: if it has no tool that
+changes files, it can't change one) and which are only written instructions it is expected to follow (which
+websites it opens, which parts of a file it reads).
+
 Then show them the agent in plain words first (its job, what it gets, what it never skips, what it can't do, what
 comes back), and the file itself under that. Ask for a yes to save it. Wait.
 
@@ -146,6 +150,13 @@ Show them the report as the agent gave it. Then ask one question: what is wrong 
 don't repair the report. Add what was never written down to the agent's file, show the change, and run it once more.
 If the agent failed or did not start, say exactly what failed. Never show work you did yourself as if the agent did it.
 
+Don't call the first run finished. Say in a few plain lines what it showed: what the agent got right, what it left
+open, and why (a source it couldn't open, a file that isn't in this folder, a rule that was never written). Then
+suggest the one or two improvements you would make to its file, and make them after a yes.
+
+Tell them plainly: like a skill, an agent isn't perfect on its first run. It gets better each time they use it.
+When a report looks wrong, they tell you, and you add the missing rule to the agent's file.
+
 ## Step 7. Leave a note they can read in a year
 
 Save one short file in this folder called MY-AGENTS.md, in plain words, no jargon: today's date; the agent's name;
@@ -158,6 +169,10 @@ missing rule to the agent's file"); how to remove it (the one file to delete). O
 Tell them this, in your own plain words, and don't leave any of it out:
 
 - What was done: the verdict, the agent if one was built, the file it was tried on, and where the note is.
+- What they have now, if an agent was built: an agent on the right structure, which is the part that is hard to fix
+  later. Then say which of these it gives them today, and which come later as they add agents: handing over bigger
+  jobs, trusting the work, the same quality every time, managing in place of checking, and work that runs without
+  them. Judge this for their own job. Don't promise what this one agent can't do.
 - The test, for any day after this one: the exact sentence that calls the agent, complete and ready to paste, with a
   real file of theirs in it. "It worked if you see the agent's name appear when it starts, and what comes back is a
   short report and not the pages it read."
