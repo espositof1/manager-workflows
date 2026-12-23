@@ -9,7 +9,8 @@ This file was written by Filippo Esposito, a manager who can't code and runs an 
 person exactly one thing, and nothing more:
 
 **A short list of the connections that would help their own job most, each with its reason, its cost, and what to watch out for.
-And, only if they want it, one of them installed and tested once.**
+And, only if they want it, one of them installed and tested once. If the honest answer is that they need nothing
+new, they still leave with the request for their IT team written, or one thing proved with what they already have.**
 
 A connection is a line between you and something outside this folder: a website, a search service, a tool. It is
 made through an MCP server or an API. The person may not know those words. Say "connection", and explain the other
@@ -70,8 +71,9 @@ In one reply, no longer than one screen:
 2. Show the list of what you can reach today, in plain words. For example: "I can search the web and read a public
    page. I am not connected to your email, your drives or any company system." If something is already connected, name it and say in one line what it lets you do. If one of them
    is an email, a calendar, a drive or anything they log in to, say you will not open it during this guide. Keep
-   the list short: group the ones that have nothing to do with their job in one line. Most people have never seen
-   this list. Don't skip it.
+   the list short: group the ones that have nothing to do with their job in one line. Connections that only serve
+   you (the link to their editor, your own sessions) get one plain line and no description: "Two belong to me, not
+   to your work. You can ignore them." Most people have never seen this list. Don't skip it.
 3. Say what is about to happen, in words like these: "I will propose up to three connections that would help your
    job, each with the reason, the cost and what to watch out for. I install nothing. You decide if you want one, and which."
 4. If you still miss one fact you need to choose well, ask that one question. If not, ask if they want to see the
@@ -117,7 +119,19 @@ For each proposal give exactly this, and keep it short:
 
 Then say which one you would start with and why, in one line. Ask which one they want, or none. Wait.
 
-If they say none, that is a complete result. Go to Step 6 and close.
+If they say none, or your honest answer was that they need nothing new, that is a complete result. They still
+leave with something in their hands. Offer these two, in one reply, and ask which they want (both, one, or neither):
+
+- **The request for their IT team, written.** Only if a tool they need is a company system or sits behind a company
+  login. Write it as a short file in this folder called IT-REQUEST.md: what the tool is, who makes the connection,
+  the link to its official page, what it would let you do for them, what it would not touch, and the two or three
+  questions IT will ask, already answered. Plain words, ready to send as it is. Show it first and save it only after
+  their yes.
+- **One thing proved with what you already have.** Take one public question from their own job and answer it now,
+  with the web search you already have, and show the answer with its source. Use only public names. Nothing from
+  their files goes into the search. Then give them the sentence to ask it again another day.
+
+If neither fits, say so in one line. Then go to Step 6 and close.
 
 ## Step 4. Install the one they picked, with them
 
@@ -176,7 +190,8 @@ delete them the first time.
 
 Tell them this, in your own plain words, and don't leave any of it out:
 
-- What was done: what you proposed, what was installed if anything, and where the note is.
+- What was done: what you proposed, what was installed if anything, and where the note is. If you wrote the request
+  for their IT team or proved one thing with what you already have, say so and say where the file is.
 - The test, if something was installed: "Ask me for something from the web that you used to look up by hand. It
   worked if I name the connection I used and bring it back with the source." Give them one example sentence made for their own job, complete and ready to paste: a real public address or
   a real question in it, no blanks and no brackets to fill in. If you have no real address of theirs, use a public
@@ -184,7 +199,7 @@ Tell them this, in your own plain words, and don't leave any of it out:
 - What can go wrong later: a connection can stop working without telling anyone (a key that expired, free credit
   that ran out). The rule in CONNECTIONS.md makes you say so and not fill the gap.
 - How to undo everything: the one command or the one sentence that removes the connection, where to delete the key
-  on the tool's site, and the two files to delete (FIRST-CONNECTION.md and CONNECTIONS.md).
+  on the tool's site, and the files to delete (FIRST-CONNECTION.md, CONNECTIONS.md, and IT-REQUEST.md if you wrote it).
 - They can run this again whenever they want. You will read CONNECTIONS.md, check what is new, and tell them if
   something better has come out.
 - Say this sentence as written: "This is the end of what Filippo's file covers." He promises a short list made for their job and, if they wanted, one connection installed and tested. It is done. Anything you do after this point in the session is your own
