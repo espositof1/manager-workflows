@@ -30,6 +30,7 @@ One small result at a time. No download: you paste one line and your Claude does
 | [First Connection: what your AI should be connected to](quick-wins/first-connection/) | A short list of the connections that would help your own job most, each with its reason and its cost. Then, if you want, one of them installed and tested with you. |
 | [Ready-Made Skills: tested procedures for your AI](quick-wins/ready-made-skills/) | A plain picture of the plug-ins your AI already has. Then, if you want, Anthropic's document skills installed and proved on one real file of yours. |
 | [Agent Coach: a properly built agent for your work](quick-wins/agent-coach/) | An honest answer to "do I need an agent, or is a skill enough?". Then, if you want, one agent built the way Claude Code expects, tried once on a real file of yours. |
+| [Workflow Coach: your first small workflow](quick-wins/workflow-coach/) | An honest answer to "is this job a workflow, or is one agent or one skill enough?". Then, if you want, a small workflow on your own work: two steps, each result saved as a file, one point where it waits for you, and a log of each run. |
 
 New to Claude Code? The free setup is at [espositofilippo.com/start](https://espositofilippo.com/start) (Day 1 and Day 2 are enough).
 The story behind each workflow is at [espositofilippo.com/workflows](https://espositofilippo.com/workflows).
