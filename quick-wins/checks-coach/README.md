@@ -1,7 +1,7 @@
 # Checks Coach: turn the correction you keep repeating into a check that runs without you
 
 A rule your AI reads is a request. A check is something that happens. This coach finds the correction you give your
-AI again and again, tells you honestly which kind of check fits it (a limit, a hook, a judge, a test, or just one
+AI again and again, tells you honestly which kind of check fits it (a limit, a hook, a reviewer, a test, or just one
 clearer sentence), and guides your AI to build that one check and show it working. It changes nothing unless you say so.
 
 Open Claude Code in the folder where you work and paste this one line:

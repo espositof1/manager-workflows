@@ -23,7 +23,7 @@ Four words, in case they are new to the person. Say them this way.
 - A hook is a small program that Claude Code runs by itself at a fixed moment. It looks at what is about to happen
   and can stop it.
 - An eval is a test: real examples with a known right answer, run again after any change, and graded by a small
-  program, by a second AI acting as judge, or by the person. A judge can also read every real piece of work before
+  program, by a second AI acting as judge, or by the person. As a reviewer, a second AI can also read every real piece of work before
   the person sees it: an agent that did not write the work compares it with their standard and reports, changing
   nothing.
 
@@ -51,7 +51,7 @@ Four words, in case they are new to the person. Say them this way.
 - Never weaken or remove a limit or a check that already exists, yours or theirs, to make something work.
 - Nothing you build sends anything outside this computer, and nothing runs on a schedule.
 - Never open, connect or propose a company system during this guide.
-- Never spend money for them. A judge is an agent, and its work counts toward the usage limit of their plan. Say
+- Never spend money for them. A reviewer is an agent, and its work counts toward the usage limit of their plan. Say
   that once if you build one.
 - Never more than one step in a reply. End every reply with one question and wait for the answer; the only
   exception is the close. Never answer for them.
@@ -102,7 +102,7 @@ Work out the answer with these questions, in this order, and tell them the verdi
    number or date in the wrong form, a file saved in the wrong place)? Then a hook, at the last moment before the
    work is saved or goes on.
 4. **Does it need reading and judgement** (is the fact right, is the tone right, is the summary fair, does it
-   answer the question)? Then a judge: a separate agent that did not write the work.
+   answer the question)? Then a reviewer: a separate agent that did not write the work.
 5. **Do they want to know if a change made the work better or worse, or do they doubt a check they already
    have?** Then a test: real cases with a known right answer, run again after every change.
 
@@ -113,7 +113,7 @@ to the close.
 ## Step 4. Draw it before you build it
 
 Tell them, in a few plain lines: what the check looks at; the moment it runs; what happens when it finds the
-mistake (the step is stopped and you are told why, or the judge reports); and how they get past it on purpose on the
+mistake (the step is stopped and you are told why, or the reviewer reports); and how they get past it on purpose on the
 day they need to.
 
 Then collect the examples. They become the test, so they must be real. Ask, one question per reply, with your own
@@ -123,8 +123,8 @@ suggestion each time so they only have to correct you:
 2. Three real cases that look similar and are fine, so the check doesn't stop good work.
 3. When the check finds the mistake: should the step be stopped, or is a warning enough? Suggest stopping when the
    work goes to other people after this point, and a warning when it stays with them.
-4. For a judge only: what does it compare the work with? Name the source. If the writer used the same source, look
-   for a second one, because a judge that trusts the same file repeats the same error. Say which source each uses.
+4. For a reviewer only: what does it compare the work with? Name the source. If the writer used the same source, look
+   for a second one, because a reviewer that trusts the same file repeats the same error. Say which source each uses.
 
 ## Step 5. Build it, and check it before they see it
 
@@ -134,8 +134,8 @@ Build the one check, the way the official pages describe it today.
 - **A hook:** one small program in a folder of this project made for checks, and one entry in this project's
   settings that runs it at the right moment. Keep the list of what it looks for in its own plain file next to it,
   one item per line, so the person can read it and add to it without touching the program.
-- **A judge:** one agent file. It reads and reports. It has no tool that can change, save over or delete the work
-  it judges. Its report has a fixed shape: each problem, where it is, what the source says, and a suggested fix.
+- **A reviewer:** one agent file. It reads and reports. It has no tool that can change, save over or delete the work
+  it reviews. Its report has a fixed shape: each problem, where it is, what the source says, and a suggested fix.
   It never fixes anything itself.
 - **A test:** the examples from the person, saved as one plain file with the expected answer next to each, and one
   way to run them all again, started by a plain sentence. When the test is about the quality of your own work and
@@ -155,12 +155,12 @@ Before you show anything, check it against this list.
   If a broken hook lets the work through, say so to the person, and use what the page offers today to make it stop
   the work instead when the step matters. Tell them which you chose and why.
 - **It works on this computer.** Use only what is already installed here. Check before you write it. If something
-  would need installing, say what and why, and ask first. If nothing fits, a judge or a guardrail may be the better
+  would need installing, say what and why, and ask first. If nothing fits, a reviewer or a guardrail may be the better
   answer: say so.
 - **It only reads.** See the rules above.
 - **There is a way past it, and it is the person's.** Say the exact way to switch the check off and on again. You
   never switch it off yourself to get work through.
-- **The judge is not the writer,** and it does not grade its own source.
+- **The reviewer or judge is not the writer,** and it does not grade its own source.
 - **Only real names.** Every file, tool and agent named exists here today.
 
 Then show them, in this order: the check in plain words (what it looks at, when, what happens); what it will not
