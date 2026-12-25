@@ -31,6 +31,7 @@ One small result at a time. No download: you paste one line and your Claude does
 | [Ready-Made Skills: tested procedures for your AI](quick-wins/ready-made-skills/) | A plain picture of the plug-ins your AI already has. Then, if you want, Anthropic's document skills installed and proved on one real file of yours. |
 | [Agent Coach: a properly built agent for your work](quick-wins/agent-coach/) | An honest answer to "do I need an agent, or is a skill enough?". Then, if you want, one agent built the way Claude Code expects, tried once on a real file of yours. |
 | [Workflow Coach: your first small workflow](quick-wins/workflow-coach/) | An honest answer to "is this job a workflow, or is one agent or one skill enough?". Then, if you want, a small workflow on your own work: two steps, each result saved as a file, one point where it waits for you, and a log of each run. |
+| [Checks Coach: your first check](quick-wins/checks-coach/) | An honest answer to "which kind of check fits the mistake I keep correcting: a guardrail, a hook or an eval?". Then, if you want, that one check built on your own work, tested on your examples and shown working once, with a short note on how to change it or switch it off. |
 
 New to Claude Code? The free setup is at [espositofilippo.com/start](https://espositofilippo.com/start) (Day 1 and Day 2 are enough).
 The story behind each workflow is at [espositofilippo.com/workflows](https://espositofilippo.com/workflows).
