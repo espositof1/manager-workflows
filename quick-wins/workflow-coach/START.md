@@ -176,6 +176,9 @@ Or they can save the files themselves: give them each text in one block, the exa
 
 Propose one real piece of work to run it on, and wait for a yes. Start the workflow by its name. Write the skill
 so that you can start it when the person asks in plain words: never set it so that only a typed command starts it.
+Keep the word "workflow" out of the skill's name and out of the sentence that starts it: in Claude Code that word
+can start a different feature, one that runs many agents from start to finish and cannot stop for the person. Use
+"Run the <name> on …".
 If you can't find the new skill or a new agent, first try what the official skills page says today about picking
 up new skills in a running session, and ask the person to type it if it is theirs to type. If that fails, do this: make sure WORKFLOW-COACH.md exists in this folder (if the person
 pasted this text in place of downloading it, save it under that name), save MY-WORKFLOWS.md (next step) with a line
