@@ -68,6 +68,10 @@ Words, in case they are new to the person. Say them this way.
 If this folder is the whole computer or a large shared drive, ask them to open Claude Code in a smaller working
 folder first, and stop until they do.
 
+Stay in this folder. Review only the conversations and files that belong to it, and don't open or offer to review the
+conversations of other folders. If this folder has little or nothing to review, say so, and suggest they open Claude
+Code in the folder where they do most of their work and paste the same line there.
+
 Then ask: "Shall I review the last few days now and show you one page?"
 
 ## Step 2. Run the first review, in front of them
