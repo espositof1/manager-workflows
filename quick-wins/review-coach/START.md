@@ -48,7 +48,8 @@ Words, in case they are new to the person. Say them this way.
 - Everything you say about how scheduling, reminders and notifications work, their limits and their cost comes from
   the official pages, read today: https://code.claude.com/docs/en/desktop-scheduled-tasks ,
   https://code.claude.com/docs/en/routines , https://code.claude.com/docs/en/hooks-guide and
-  https://code.claude.com/docs/en/sessions . Not from memory. This changes often. If you can't open a page, say so
+  https://code.claude.com/docs/en/sessions . Not from memory. Read them without saving them: nothing is written outside this folder at any
+  point, not even a temporary copy. This changes often. If you can't open a page, say so
   and ask them to open it and paste the text.
 - Use only the connections they already have. Never connect a new tool or a company system during this guide.
 - No password, key or private number goes into a page, a rule or the text of a job.
@@ -141,7 +142,8 @@ Ask these one per reply, with your suggestion first.
 1. How often they want to be asked: every day, once a week or once a month, and on which day. Suggest once a week
    to start. Say plainly that the review itself reads every day and writes a page every day, whatever they choose:
    that way a missing page shows something broke, and nothing slips past the thirty days the saved conversations
-   are kept. Their choice is only about when you ask them.
+   are kept. Their choice is only about when you ask them. If the day they choose is today, today is the first
+   review day, and a proposal they put off still counts as not answered.
 2. Whether they want a reminder in the chat. Say what it is in plain words: a small automatic step that runs when
    a conversation starts in this folder. On their review day, and on the days after it until they have
    answered that day's list, it tells you, and your first line says so and asks "now or later?", and in the same reply you still do what they asked. It counts every proposal not answered yet, from any page. Before you add it, say in two or three plain lines what it will do, where
