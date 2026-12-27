@@ -112,7 +112,8 @@ Tell them the review has two more parts that are worth doing less often, and off
   twice, and what two places disagree about. Ask about each before changing anything.
 - A test: name the one rule or step you think adds the least. Offer to redo one recent job twice, once with it and
   once without it, changing nothing else, and show the two results side by side as A and B without saying which is
-  which. They name the better one. Only then say which had the rule. If they pick the one without it, or can't tell
+  which, because knowing would make them lean toward their own rule. Keep which is which in a separate note until
+  they have named the better one. Only then say which had the rule. If they pick the one without it, or can't tell
   them apart, propose to cut it. Never run the test on anything that sends, publishes, deletes or pays.
 
 The two versions of the test go only on the page or in your reply. Save nothing else and send nothing.
@@ -128,8 +129,8 @@ Ask these one per reply, with your suggestion first.
    that way a missing page shows something broke, and nothing slips past the thirty days the saved conversations
    are kept. Their choice is only about when you ask them.
 2. Whether they want a reminder in the chat. Say what it is in plain words: a small automatic step that runs when
-   a conversation starts in this folder. On their review day, if proposals are waiting, it tells you, and your first
-   line says so and asks "now or later?". Before you add it, say in two or three plain lines what it will do, where
+   a conversation starts in this folder. On their review day, and on the days after it until they have
+   answered that day's list, it tells you, and your first line says so and asks "now or later?". Before you add it, say in two or three plain lines what it will do, where
    it lives and how to remove it. Do not show them code or settings text unless they ask to see it. If the request
    to add it is blocked or no permission request reaches them, say so, change nothing, and leave them the one
    sentence that adds it from their normal window.
@@ -160,7 +161,8 @@ The text of the scheduled review must carry these rules, in plain words: run eve
 change no file but the page; the page named with the date, OK or CHECK on top, written also when there is nothing to
 propose; cover any missed day and say so; mark on each page which proposals are still waiting for an answer, carry
 them forward, and on their review day put all the open ones in one list; the clean-up and the offer of one test on
-their review day; on their review day end by asking for a yes or no to each proposal, and wait.
+their review day; every run ends with the page, and on their review day the page also lists every open proposal,
+which they answer when the reminder asks them in their next conversation.
 
 ## Step 7. Prove it, in front of them
 
