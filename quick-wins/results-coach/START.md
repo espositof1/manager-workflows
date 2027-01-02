@@ -53,6 +53,10 @@ nobody brings them to the person. Everything in this file is built so they don't
 - Stay in this folder. Write nothing outside it. Read nothing outside it, except the saved conversations that belong
   to this folder, and say that you read them.
 - End every reply with one question and wait. The only exception is the close.
+- The short way. If they are tired of the questions, or ask if they have to answer them, stop asking. Pick the job
+  that fits best, fill the whole page with your best suggestions, write "my guess" next to each thing they have not
+  told you, and show it once: "Here is the page with my guesses. What is wrong?" Their usual is never guessed: write
+  "not known yet". The record still needs their clear yes.
 - This file is a guide, and you are the one who knows this folder. If a step is wrong for this person, say so plainly
   and do the better thing. Never drop a rule in this section to do so.
 
@@ -77,7 +81,8 @@ nothing that is already in it.
    saved conversations for this folder if you can find them (Claude Code keeps them under the person's home folder;
    find them yourself and don't ask). You are looking for work that leaves this folder and goes to other people.
 2. Look for pieces of a loop that already exist: a `log` folder, a file of results, a list of what was sent, a job
-   that collects numbers, a review page. If one exists, you build on it. You never make a second one.
+   that collects numbers, a review page, wherever it is kept in this folder. If one exists, you build on it. You
+   never make a second one.
 3. Tell them in one short reply: the loop in its five lines, what you found here that goes out to other people, what
    you could not read, and that nothing was changed. If this folder is the whole computer or a huge shared drive, ask
    them to open Claude Code in their working folder and paste the line again.
@@ -190,6 +195,11 @@ On anything but a clear yes, start nothing, leave "The record: not started" on t
 
 On yes:
 
+If a record, or a file of what was learned, already exists for this job, use those and do not create
+`log/results.md` or `log/what-we-learned.md`. Tell the person before they say yes. In the routine and in the block
+for the house rules, write the names of the existing files in place of ours, keep the existing format and its rules,
+and change nothing else in the wording. Leave old entries as they are.
+
 1. Create `log/results.md` in the format below. If you can see the last few pieces of this job in the folder, add
    them, oldest first, with what you really know. Leave the rest empty. Never mark an old piece as sent or used
    unless the folder shows it or they tell you.
@@ -291,24 +301,28 @@ the result. What can't be known goes under "could not see". Never replace an old
    on the page under a heading "Refused", and never propose it again. Next time: change nothing, and bring it back
    at the next review with the new results.
 8. If they say yes to the test, write it on the page under "This month's test". Set the review date one month
-   later.
+   from today.
+Keep the review to one screen: the counts, what repeated, one test. Offer the rest.
 
 If this folder has a monthly review page from the Review Coach (a file log/waiting.md), also add each proposed
-change there, in the format that file already uses, so it arrives on the page they already read. Write the change
-as: in log/what-we-learned.md, add this entry, with the entry's exact text, and the results as the reason. Their yes
-on that page counts as the yes here.
+change there, in the format that file already uses, so it arrives on the page they already read. A new lesson has
+no old text to replace, so write its change as: in log/what-we-learned.md, add at the end: "[the entry's exact
+text]", with the results as the reason. The test for next month goes there as its own item: in log/my-loop.md, the
+line "This month's test: [as it is now]" becomes "This month's test: [the test]". Their yes on that page counts as
+the yes here: when they say yes to one of these, make that exact change and say so.
 
 ## First message of the day
-Do what they asked first. Then at most one of these, in one line at the end of the same reply:
-- A piece was sent more than seven days ago, has no result yet, and you have not asked about it in the last seven
-  days: "How did [the piece, its date] go? One line is enough." Add "asked [today]" to the status of that entry.
-- The review date on the page has passed, and this folder has a monthly review page (a file log/waiting.md): do
-  the review now by yourself, steps 1 to 6, and ask nothing. Add the proposed changes to log/waiting.md, set the
-  review date one month later, and say in one line how many you added and that they wait on the monthly page. If
-  nothing came back, say "Nothing came back this month" in that line.
-- The review date on the page has passed, there is no monthly review page, and you have not said it in the last
-  seven days: "Your results review is due: N pieces since last time. Now or later?" Write today's date on the page
-  as "last mentioned".
+Do what they asked first. Then do only the first of these that applies, and say it in one line at the end of the same
+reply. The review comes before the question about one piece: it is the step that stops when nobody brings it.
+1. The review date on the page has passed, and this folder has a monthly review page (a file log/waiting.md, or the
+   waiting list named on the page): do the review now by yourself, steps 1 to 6, and ask nothing. Add the proposed
+   changes to that file, set the review date one month from today, and say in one line how many you added and that
+   they wait on the monthly page. If nothing came back, say "Nothing came back this month" in that line.
+2. The review date on the page has passed, there is no monthly review page, and you have not said it in the last
+   seven days: "Your results review is due: N pieces since last time. Now or later?" Write today's date on the page
+   as "last mentioned".
+3. A piece was sent more than seven days ago, has no result yet, and you have not asked about it in the last seven
+   days: "How did [the piece, its date] go? One line is enough." Add "asked [today]" to the status of that entry.
 
 ## "Stop the results record"
 Take the block "My results loop" out of the house rules. Change the page to "The record: stopped on [date]". Keep
